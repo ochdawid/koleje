@@ -174,7 +174,7 @@ body:not(.hasdraft) #pL #bOk,body:not(.hasdraft) #pL #bNo{display:none!important
 #rinfo .rsum{display:flex;align-items:center;gap:14px;font-size:12px!important;opacity:1!important;font-weight:600;white-space:nowrap}
 #rinfo .rsi{display:inline-flex;align-items:center;gap:5px}
 #rinfo .rsic svg{width:34px;height:auto;display:block}
-#menu small#ver{display:block!important;position:fixed;bottom:calc(5px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:9px;opacity:.45;pointer-events:none;letter-spacing:.03em}
+#menu h1 #ver{display:block;font-size:10px;font-weight:400;letter-spacing:.04em;opacity:.5;margin-top:2px}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud"><div id="score"></div></div><div id="tl"><button id="bSet" title="Ustawienia" aria-label="Ustawienia"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h16M2 14h16"/><circle cx="7" cy="6" r="2.2" fill="var(--ui)"/><circle cx="13" cy="14" r="2.2" fill="var(--ui)"/></svg></button><div id="money"></div></div>
@@ -190,7 +190,7 @@ body:not(.hasdraft) #pL #bOk,body:not(.hasdraft) #pL #bNo{display:none!important
 <div id="rv"></div>
 <div id="chips"></div>
 <div id="btns"><button id="bT" class="on">Tory</button><button id="bR">Trasa</button><button id="bE">Edytuj</button><button id="bDel" style="display:none">Usuń trasę</button><button id="bTr" style="display:none"></button><button id="bTrF" style="display:none"></button><button id="bWg" style="display:none"></button><button id="bSell" style="display:none">Sprzedaj pociąg</button><button id="bStop" style="display:none">Postoje</button><button id="bLane" style="display:none"></button><button id="bDelT" style="display:none">Usuń tor</button><button id="bPause">Pauza</button><button id="bOk" style="display:none">Gotowe</button><button id="bNo" style="display:none">Anuluj</button></div></div>
-<div id="menu"><h1>Koleje</h1><p>Zbuduj sieć kolejową Polski i sąsiednich krajów. Łącz miasta torami, prowadź linie i przewoź pasażerów, zanim stacje się przepełnią.</p><div id="mbtns"><button id="bPlay">Nowa gra</button><button id="bPlayC">Nowa gra – własne miasta</button><button id="bLoad">Wczytaj grę</button><button class="soon" data-t="Scenariusze">Scenariusze</button><button id="bOpt">Opcje</button></div><small id="ver">wersja testowa · telefon · v0.4 · 27.12.2026</small></div>
+<div id="menu"><h1>Koleje<span id="ver">telefon · v0.4 · 27.12.2026</span></h1><p>Zbuduj sieć kolejową Polski i sąsiednich krajów. Łącz miasta torami, prowadź linie i przewoź pasażerów, zanim stacje się przepełnią.</p><div id="mbtns"><button id="bPlay">Nowa gra</button><button id="bPlayC">Nowa gra – własne miasta</button><button id="bLoad">Wczytaj grę</button><button class="soon" data-t="Scenariusze">Scenariusze</button><button id="bOpt">Opcje</button></div><small>wersja testowa</small></div>
 <div id="cfm" style="display:none"><span id="cfmn"></span><button id="cfmgo">Odblokuj miasto</button><button id="cfmx">✕</button></div>
 <div id="chp"><div class="chh"><b>Wybierz kolejne miasta</b><button id="chx" style="font-size:12px;padding:2px 9px">✕</button></div><div id="chl"></div></div>
 <div id="lrail"></div><div id="rrail"></div>
