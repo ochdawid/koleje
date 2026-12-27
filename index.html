@@ -144,6 +144,24 @@ button{font-size:11px!important;padding:4px 11px!important}
 #tl{padding:3px 16px 3px 4px}
 #stat{border-radius:999px!important;padding:4px 16px!important}
 @media (max-height:560px){#tl{min-width:130px}}
+
+/* === poprawki 1: marginesy od krawędzi, większe plansze, bez zakładki Stacje === */
+#tS{display:none}
+@media (max-height:560px){
+#tl{left:calc(env(safe-area-inset-left,0px) + 24px)!important;top:calc(14px + env(safe-area-inset-top,0px))!important;padding:5px 20px 5px 6px!important;gap:6px!important}
+#tl #bSet{font-size:22px!important;padding:2px 8px!important}
+#tl #money{font-size:16px!important}
+#clk{right:calc(env(safe-area-inset-right,0px) + 24px)!important;top:calc(14px + env(safe-area-inset-top,0px))!important;gap:5px!important}
+#stat{padding:6px 18px!important;gap:1px!important}
+#score{font-size:16px!important}#clkT{font-size:13px!important}
+#clkB button{font-size:13px!important;padding:5px 12px!important;min-width:34px!important}
+#lrail{left:calc(env(safe-area-inset-left,0px) + 36px)!important;top:calc(66px + env(safe-area-inset-top,0px))!important}
+#rrail{right:calc(env(safe-area-inset-right,0px) + 36px)!important;top:calc(112px + env(safe-area-inset-top,0px))!important}
+#bBuild{right:calc(env(safe-area-inset-right,0px) + 40px)!important;bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
+#leg{top:calc(56px + env(safe-area-inset-top,0px))!important;left:calc(env(safe-area-inset-left,0px) + 24px)!important}
+#rv{top:calc(66px + env(safe-area-inset-top,0px))!important;left:calc(env(safe-area-inset-left,0px) + 76px)!important}
+#bAll{top:calc(14px + env(safe-area-inset-top,0px))!important}#bRestart{top:calc(14px + env(safe-area-inset-top,0px))!important}
+}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud"><div id="score"></div></div><div id="tl"><button id="bSet" title="Ustawienia" aria-label="Ustawienia">⚙</button><div id="money"></div></div>
@@ -453,7 +471,8 @@ else{if(s)link({tr:d.tr,u:d.u},s);else toast('Odbicie zakończ na stacji')}}
 else if(mode==='T'){selTrack(trackAt(q.x,q.y))}
 else if(drag&&drag.move){const d=drag;drag=null;moveStop(d.src,s)}
 else if(drag&&Math.hypot(q.x-drag.x0,q.y-drag.y0)>=10){const d=drag;clearTimeout(d.timer);drag=null;lineDrag(d,s,q)}
-else if(mode==='S'){drag=null;selS=s||null;SSIG='';if(s)s.flash=1;else renderS()}
+else if(mode==='S'){drag=null;if(s){selS=s;SSIG='';s.flash=1}else{selS=null;openTab('S')}}
+ else if(mode==='N'&&s&&tab===null){drag=null;openTab('S');selS=s;SSIG='';s.flash=1;renderS()}
 else if(mode==='E'){if(drag)clearTimeout(drag.timer);drag=null;editTap(q.x,q.y,s)}
 else if(mode==='R'){drag=null;if(!s){if(!draft.length){const r=routeAt(q.x,q.y);if(r)selRoute(r)}return}s.flash=1;if(!draft.length){draft.push(s);draft.taps=new Set([s.id])}else{const l=draft[draft.length-1];if(s===l)return;const p=path(l,s);if(!p)return toast('Brak toru do tej stacji');draft.push(...p.slice(1));draft.taps.add(s.id)}}});
 $('bT').onclick=()=>setMode('T');$('bR').onclick=()=>setMode('R');$('bNo').onclick=()=>draft=[];
@@ -517,7 +536,7 @@ function selTrack(t){selT=t;$('bDelT').style.display=t?'':'none';$('bLane').styl
 $('bDelT').onclick=()=>{if(!selT)return;const a=selT.a,b=selT.b;if(routes.some(r=>r.stops.some((s,i)=>i<r.stops.length-1&&((s===a&&r.stops[i+1]===b)||(s===b&&r.stops[i+1]===a)))))return toast('Tor jest używany przez trasę. Najpierw skróć lub usuń trasę');{const bs=trackBase(a,b),nl=(selT.lanes||1)-1;money+=SELL*(bs*(selT.sub===undefined?1:selT.sub)+bs*.8*Math.max(0,nl-(selT.fl||0)))}tracks=tracks.filter(t=>t!==selT);tidyJunctions();selTrack(null)};
 
 // ===== EKONOMIA I PRZYCISKI =====
-const PSC=.66; // wersja na telefon: skala znaczków stacji i napisów
+let LWFg=1;const PSC=.66; // wersja na telefon: skala znaczków stacji i napisów
 let paused=false;
 function setPause(p){paused=p;$('bPause').textContent=p?'Wznów':'Pauza';$('bPause').className=p?'on':'';$('pz').style.display=p?'block':'none'}
 // Pasażerów na symbol, pojemność pociągu/wagonu (w symbolach), koszty (mln zł): pociąg, wagon; opłata za km na osobę
@@ -726,7 +745,7 @@ for(const k0 of seg.keys()){if(fl.has(k0))continue;fl.set(k0,1);const stack=[k0]
 return{seg,fl,rs:routes.slice()}}
 function offData(){if(SOC&&SOC.d)return SOC.d;const sig=routes.map(r=>r.stops.map(q=>q.id).join(',')).join(';');if(!OFFD||sig!==OFFSIG||OFFD.rs.length!==routes.length||OFFD.rs.some((r,i)=>r!==routes[i])){OFFSIG=sig;OFFD=buildOff()}if(SOC)SOC.d=OFFD;return OFFD}
 // Przesunięcie linii (px) w układzie kanonicznym odcinka, gdy kilka linii biegnie tym samym odcinkiem – rozsuwa je obok siebie
-function segOff(r,a,b){const D=offData(),k=segKey(a,b),u=D.seg.get(k),i=u?u.indexOf(r):-1;return i<0?0:(i-(u.length-1)/2)*4*(D.fl.get(k)||1)}
+function segOff(r,a,b){const D=offData(),k=segKey(a,b),u=D.seg.get(k),i=u?u.indexOf(r):-1;return i<0?0:(i-(u.length-1)/2)*4*LWFg*(D.fl.get(k)||1)}
 // Punkt na odcinku a–b w ułamku t z przesunięciem bocznym off; kąt zawsze zgodny z kierunkiem jazdy
 function pt(a,b,t,off){let f=a.id>b.id;if(f){[a,b]=[b,a];t=1-t}const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;return{x:a.x+dx*t-dy/L*off,y:a.y+dy*t+dx/L*off,ang:Math.atan2(dy,dx)+(f?Math.PI:0)}}
 // Rysuje symbol miasta (kształt t, środek x,y, rozmiar r)
@@ -809,7 +828,7 @@ for(const n of NB.concat(HOME==='PL'&&!PICK?[]:POL.map(p=>[0,0,0,p,'PL'])))if(n[
 X.save();X.setLineDash([5,5]);X.lineWidth=1;X.strokeStyle=fg;X.globalAlpha=.35;X.lineJoin='round';
 for(const pl of nbLines()){X.beginPath();pl.forEach((p,i)=>{X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S)});X.stroke()}
 X.setLineDash([]);X.fillStyle=fg;X.globalAlpha=.4;X.font='8px system-ui';X.textAlign='center';X.textBaseline='middle';
-LP[HOME]=null;for(const n of NB.concat(HOME==='PL'&&!PICK?[]:[PLN]))if(n[0]&&(PICK||n[4]!==HOME)){const co=CO[n[4]],txt=(PICK||co.on)?cl(n[0]):cl(n[0])+' · '+fm(co.cost)+' '+U(),l=nbLabel(n,txt);LP[n[4]]=l;if(l){X.save();X.translate(l.x,l.y);X.scale(1/Z,1/Z);if(l.v)X.rotate(-Math.PI/2);if(PICK)X.font='bold 10px system-ui';X.fillStyle=(PICK&&!NOSTART.has(n[4]))||(!PICK&&co.on)?co.c:fg;X.globalAlpha=PICK?(NOSTART.has(n[4])?.4:.95):co.on?.8:.4;X.fillText(txt,0,0);X.restore()}}
+LP[HOME]=null;for(const n of NB.concat(HOME==='PL'&&!PICK?[]:[PLN]))if(n[0]&&(PICK||n[4]!==HOME)){const co=CO[n[4]],txt=(PICK||co.on||n[4]!==UNLK)?cl(n[0]):cl(n[0])+' · '+fm(co.cost)+' '+U(),l=nbLabel(n,txt);LP[n[4]]=l;if(l){X.save();X.translate(l.x,l.y);X.scale(1/Z,1/Z);if(l.v)X.rotate(-Math.PI/2);if(PICK)X.font='bold 10px system-ui';X.fillStyle=(PICK&&!NOSTART.has(n[4]))||(!PICK&&co.on)?co.c:fg;X.globalAlpha=PICK?(NOSTART.has(n[4])?.4:.95):co.on?.8:.4;X.fillText(txt,0,0);X.restore()}}
 for(const n of NX)if(n[0]){const l=nbLabel(n,cl(n[0]));if(l){X.save();X.translate(l.x,l.y);X.scale(1/Z,1/Z);if(l.v)X.rotate(-Math.PI/2);X.fillStyle=fg;X.globalAlpha=.4;X.fillText(cl(n[0]),0,0);X.restore()}}
 X.restore();X.fillStyle=land;X.strokeStyle=tk;X.lineWidth=1.5;X.lineJoin='round';for(const pl of PICK?[]:homePolys()){X.beginPath();pl.forEach((p,i)=>X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S));X.closePath();X.fill();X.stroke()}
 if(PICK){for(const k of [PICK.hover,PICK.sel]){if(!k)continue;X.strokeStyle=CO[k].c;X.lineWidth=2.5/Z;X.lineJoin='round';for(const pl of (k==='PL'?POL:NB.filter(n=>n[4]===k).map(n=>n[3]))){X.beginPath();pl.forEach((p,i)=>X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S));X.closePath();X.stroke()}}X.restore();return}
@@ -819,7 +838,7 @@ const SF=mode==='S'&&selS;
 const LD=new Map(),TKC=new Map();if(mode==='T'){for(const r of routes){const n=trains.filter(tr=>trR(tr)===r).length;if(!n)continue;for(let i=0;i<r.stops.length-1;i++){const a=r.stops[i],b=r.stops[i+1],t=tracks.find(q=>(q.a===a&&q.b===b)||(q.a===b&&q.b===a));if(t)LD.set(t,(LD.get(t)||0)+n)}}}
 const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),B0=hx(tk),F0=hx(fg),TB=B0.map((v,j)=>Math.round(v+(F0[j]-v)*.5));
 const tcol=t=>{const n=LD.get(t);if(!n)return mode==='T'?'rgb('+TB.join(',')+')':tk;const k=Math.min(1,n/(t.lanes||1)/LOADMAX),c=mode==='T'?TB:B0,R=[230,57,70];return 'rgb('+c.map((v,j)=>Math.round(v+(R[j]-v)*k)).join(',')+')'};if(SF){const sg=sSig();if(sg!==SSIG){SSIG=sg;renderS()}X.globalAlpha=.15}
-const LWF=.62*Math.pow(Math.max(Z,1),-.35); // wersja na telefon: cieńsze tory i linie
+const LWF=.62*Math.pow(Math.max(Z,1),-.35);LWFg=LWF; // wersja na telefon: cieńsze tory i linie
 for(const t of tracks){X.strokeStyle=t===selT?'#e63946':tcol(t);X.lineWidth=((t===selT?6:(mode==='T'?(LD.get(t)?5:4):2))+((t.lanes||1)-1)*(mode==='T'?3:1.5))*LWF;X.beginPath();X.moveTo(t.a.x,t.a.y);X.lineTo(t.b.x,t.b.y);X.stroke()}
 X.globalAlpha=mode==='S'&&!selS?.35:(tab==='F'||NDRAG)?.3:1;routes.forEach(r=>{if(r.stops.length<2||mode==='T')return;if(SF&&!servesS(r,selS))return;if((tab==='F'||NDRAG))X.globalAlpha=r===dropR?1:.3;const RP=roundPath(r.stops,r,null);X.strokeStyle=r.color;X.lineWidth=(r===dropR?10:r===sel?7:4)*LWF;X.beginPath();RP.pts.forEach((q,i)=>X[i?'lineTo':'moveTo'](q.x,q.y));X.stroke()});X.globalAlpha=1;
 if(draft.length){X.strokeStyle=nextCol();X.lineWidth=4*LWF;X.setLineDash([8,6]);X.beginPath();draft.forEach((s,i)=>X[i?'lineTo':'moveTo'](s.x,s.y));X.stroke();X.setLineDash([])}
@@ -840,13 +859,13 @@ if(sk){X.save();X.strokeStyle=dc;X.lineWidth=2;X.setLineDash([3,3]);X.beginPath(
 X.fillStyle=bg;X.strokeStyle=inD?dc:(s.cc||fg);X.lineWidth=inD?4:3;const sf=(1+.15*(s.lvl||0))*(isRS?1.25:1);shape(s.shape,s.x,s.y,8.5*sf);X.fill();X.stroke();
 if(s.q.length>=capOf(s)*.75&&!(s.over>0)){const pu=.5+.5*Math.sin(performance.now()/180),fl=s.q.length>capOf(s)*.9;X.save();X.strokeStyle=fl?'#e63946':'#f08a00';X.globalAlpha=.55+.4*pu;X.lineWidth=2.5;X.beginPath();X.arc(s.x,s.y,(13.5+2*pu)*sf,0,7);X.stroke();X.restore()}
 if(s.over>0){X.strokeStyle='#e63946';X.lineWidth=2.5;X.beginPath();X.arc(s.x,s.y,13.5*sf,-Math.PI/2,-Math.PI/2+Math.min(1,s.over/OVER_MAX)*Math.PI*2);X.stroke()}
-const isSel=SF&&s===selS,nS=isSel?12:Z<1.3?0:Z>=3.98?6:Math.min(5,Math.round(2+(Z-1.3)*1.2)),qc={};for(const d of s.q)qc[d]=(qc[d]||0)+1;const qd=Object.keys(qc).map(Number).sort((a,b)=>qc[b]-qc[a]||a-b).slice(0,nS);
-{let cur=0;s.qp=s.qp||{};X.font='bold 6.5px system-ui';
+const qz=Math.pow(Z,-.5),isSel=SF&&s===selS,nS=isSel?12:Z<3?0:Z>=5.5?6:Math.min(5,Math.round(2+(Z-3)*1.2)),qc={};for(const d of s.q)qc[d]=(qc[d]||0)+1;const qd=Object.keys(qc).map(Number).sort((a,b)=>qc[b]-qc[a]||a-b).slice(0,nS);
+{let cur=0;s.qp=s.qp||{};X.font='bold '+(6.5*qz).toFixed(2)+'px system-ui';
 // Znaczki bez „+N” stoją ciasno (10 px), znaczek z „+N” robi sobie miejsce tylko na swoją liczbę; pozycje wygładzane w czasie
-const cols=nS>=5?3:nS===4?2:Math.max(1,nS);qd.forEach((d,i)=>{if(i%cols===0)cur=0;const ex=qc[d]>1?'+'+(qc[d]-1):'',tw=ex?X.measureText(ex).width+1.5:0,tx=18+cur,ty=-14-Math.floor(i/cols)*13.5;cur+=10+tw;
+const cols=nS>=5?3:nS===4?2:Math.max(1,nS);qd.forEach((d,i)=>{if(i%cols===0)cur=0;const ex=qc[d]>1?'+'+(qc[d]-1):'',tw=ex?X.measureText(ex).width+1.5:0,tx=18+cur,ty=-14-Math.floor(i/cols)*13.5;cur+=10*qz+tw;
 let p=s.qp[d];if(!p)p=s.qp[d]={x:tx,y:ty};p.x+=(tx-p.x)*.25;p.y+=(ty-p.y)*.25;const cx=s.x+p.x,cy=s.y+p.y;
-X.fillStyle=allSt[d].cc||fg;shape(allSt[d].shape,cx,cy,3.6);X.fill();if(ex){const ga0=X.globalAlpha;X.globalAlpha=ga0*.8;X.font='bold 6.5px system-ui';X.textAlign='left';X.textBaseline='alphabetic';X.fillText(ex,cx+4.5,cy-3);X.globalAlpha=ga0}})}
-{const rest=Object.keys(qc).map(Number).filter(d=>!qd.includes(d)).reduce((a,d)=>a+qc[d],0);if(rest>0){X.fillStyle=s.q.length>capOf(s)?'#e63946':fg;X.font='bold 10px system-ui';X.textAlign='left';X.textBaseline='middle';X.fillText(nS?'+'+rest+(LANG==='en'?' more':' inne'):'+'+rest,s.x+16,nS?s.y-1:s.y-11)}}
+X.fillStyle=allSt[d].cc||fg;shape(allSt[d].shape,cx,cy,3.6*qz);X.fill();if(ex){const ga0=X.globalAlpha;X.globalAlpha=ga0*.8;X.font='bold '+(6.5*qz).toFixed(2)+'px system-ui';X.textAlign='left';X.textBaseline='alphabetic';X.fillText(ex,cx+4.5*qz,cy-3*qz);X.globalAlpha=ga0}})}
+{const rest=Object.keys(qc).map(Number).filter(d=>!qd.includes(d)).reduce((a,d)=>a+qc[d],0);if(rest>0){X.fillStyle=s.q.length>capOf(s)?'#e63946':fg;X.font='bold '+(10*qz).toFixed(2)+'px system-ui';X.textAlign='left';X.textBaseline='middle';X.fillText(nS?'+'+rest+(LANG==='en'?' more':' inne'):String(rest),s.x+16,nS?s.y-1:s.y-11)}}
 X.fillStyle=fg;X.globalAlpha=isSel||isRS?1:.55;X.font=(isSel||isRS?'bold ':'')+(8.5*(1+.1*(s.lvl||0))*(isRS?1.15:1)).toFixed(1)+'px system-ui';X.textAlign='left';X.textBaseline='top';if(s.lv||isSel||isRS)X.fillText(s.label,s.lx,s.ly);X.globalAlpha=1;X.restore()}X.restore()}
 // Zegar gry: 1 s gry = 15 min; start w poniedziałek o 6:00; prędkość czasu ×1/×2/×4 (kilka kroków symulacji na klatkę)
 // Prędkość pociągów: 21 km na sekundę gry = ok. 84 km/h w czasie gry (Kraków–Warszawa, ok. 252 km, trwa ok. 3 h gry)
