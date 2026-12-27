@@ -175,12 +175,16 @@ body:not(.hasdraft) #pL #bOk,body:not(.hasdraft) #pL #bNo{display:none!important
 #rinfo .rsi{display:inline-flex;align-items:center;gap:5px}
 #rinfo .rsic svg{width:34px;height:auto;display:block}
 #menu h1 #ver{display:block;font-size:10px;font-weight:400;letter-spacing:.04em;opacity:.5;margin-top:2px}
+
+#lrail #chips button.draftc{animation:dpulse 1s ease-in-out infinite}
+@keyframes dpulse{0%,100%{box-shadow:0 0 0 0 rgba(0,0,0,.35)}50%{box-shadow:0 0 0 5px rgba(0,0,0,.08)}}
+#set .card button{font-size:13px!important;padding:6px 12px!important;opacity:1!important}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud"><div id="score"></div></div><div id="tl"><button id="bSet" title="Ustawienia" aria-label="Ustawienia"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h16M2 14h16"/><circle cx="7" cy="6" r="2.2" fill="var(--ui)"/><circle cx="13" cy="14" r="2.2" fill="var(--ui)"/></svg></button><div id="money"></div></div>
 <div id="leg" style="position:fixed;top:calc(36px + env(safe-area-inset-top,0px));left:8px;font-size:9px;opacity:.55;pointer-events:none"></div>
-<button id="bAll" style="position:fixed;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top,0px));z-index:5;font-size:9px;padding:3px 8px;opacity:.75">Odblokuj wszystkie kraje i miasta</button>
-<button id="bRestart" style="position:fixed;left:calc(50% + 100px);top:calc(6px + env(safe-area-inset-top,0px));z-index:5;font-size:9px;padding:3px 8px;opacity:.75">Restart</button>
+
+
 <div id="pz" style="position:fixed;top:44px;left:0;right:0;text-align:center;font-size:13px;letter-spacing:.25em;opacity:.6;display:none;pointer-events:none">PAUZA</div>
 <div id="evp"><div class="evc"><button id="evx" aria-label="Zamknij">✕</button><div class="evh">Zdarzenie losowe</div><div id="evm"></div><div id="evd"></div><div id="evb"></div></div></div><div id="toast"></div>
 <div id="bar"><div id="hint"></div>
@@ -190,12 +194,12 @@ body:not(.hasdraft) #pL #bOk,body:not(.hasdraft) #pL #bNo{display:none!important
 <div id="rv"></div>
 <div id="chips"></div>
 <div id="btns"><button id="bT" class="on">Tory</button><button id="bR">Trasa</button><button id="bE">Edytuj</button><button id="bDel" style="display:none">Usuń trasę</button><button id="bTr" style="display:none"></button><button id="bTrF" style="display:none"></button><button id="bWg" style="display:none"></button><button id="bSell" style="display:none">Sprzedaj pociąg</button><button id="bStop" style="display:none">Postoje</button><button id="bLane" style="display:none"></button><button id="bDelT" style="display:none">Usuń tor</button><button id="bPause">Pauza</button><button id="bOk" style="display:none">Gotowe</button><button id="bNo" style="display:none">Anuluj</button></div></div>
-<div id="menu"><h1>Koleje<span id="ver">telefon · v0.4 · 27.12.2026</span></h1><p>Zbuduj sieć kolejową Polski i sąsiednich krajów. Łącz miasta torami, prowadź linie i przewoź pasażerów, zanim stacje się przepełnią.</p><div id="mbtns"><button id="bPlay">Nowa gra</button><button id="bPlayC">Nowa gra – własne miasta</button><button id="bLoad">Wczytaj grę</button><button class="soon" data-t="Scenariusze">Scenariusze</button><button id="bOpt">Opcje</button></div><small>wersja testowa</small></div>
+<div id="menu"><h1>Koleje<span id="ver">telefon · v0.5 · 27.12.2026</span></h1><p>Zbuduj sieć kolejową Polski i sąsiednich krajów. Łącz miasta torami, prowadź linie i przewoź pasażerów, zanim stacje się przepełnią.</p><div id="mbtns"><button id="bPlay">Nowa gra</button><button id="bPlayC">Nowa gra – własne miasta</button><button id="bLoad">Wczytaj grę</button><button class="soon" data-t="Scenariusze">Scenariusze</button><button id="bOpt">Opcje</button></div><small>wersja testowa</small></div>
 <div id="cfm" style="display:none"><span id="cfmn"></span><button id="cfmgo">Odblokuj miasto</button><button id="cfmx">✕</button></div>
 <div id="chp"><div class="chh"><b>Wybierz kolejne miasta</b><button id="chx" style="font-size:12px;padding:2px 9px">✕</button></div><div id="chl"></div></div>
 <div id="lrail"></div><div id="rrail"></div>
 <div id="opt"><div class="card"><h2>Opcje</h2><div>Język</div><div id="langBtns"><button data-l="pl">Polski</button><button data-l="en">English</button></div><div>Motyw</div><div id="themeBtns"><button data-m="auto">Auto</button><button data-m="light">Jasny</button><button data-m="dark">Ciemny</button></div><button id="bOptX">Zamknij</button></div></div>
-<div id="set"><div class="card"><h2>Ustawienia</h2><button id="bSave">Zapisz grę</button><div id="saveMsg"></div><button id="bExit">Wyjdź do menu</button><button id="bSetX">Zamknij</button></div></div>
+<div id="set"><div class="card"><h2>Ustawienia</h2><button id="bSave">Zapisz grę</button><div id="saveMsg"></div><button id="bAll">Odblokuj wszystkie kraje i miasta</button><button id="bRestart">Restart</button><button id="bExit">Wyjdź do menu</button><button id="bSetX">Zamknij</button></div></div>
 <div id="pkb"><b>Wybierz kraj startowy</b><span>Dotknij kraju na mapie</span><button id="pkx">Anuluj</button></div><div id="pkc"><button id="pkgo"></button></div>
 <div id="over"><h1>Stacja przepełniona</h1><div id="fin"></div><button id="again">Jeszcze raz</button><button id="inf">Kontynuuj w trybie nieskończonym</button></div><div id="infTag">∞ Tryb nieskończony</div>
 <script>
@@ -324,7 +328,7 @@ function km(a,b){return Math.hypot((a.lon-b.lon)*68.2,(a.lat-b.lat)*111)}
 const LABS={'Gorzów Wielkopolski':'Gorzów Wlkp.','Czeskie Budziejowice':'Cz. Budziejowice','Frankfurt nad Menem':'Frankfurt n. Menem'};
 // Wersja na telefon: rzadsza mapa – miasta bliżej niż THIN_KM od ważniejszego miasta są pomijane (stolice zawsze zostają)
 const thinKm=()=>Math.max(75,34*111/(2*S)); // przy małym ekranie (S małe) miasta muszą być dalej od siebie
-function thinCities(L){const THIN_KM=thinKm();const pri=c=>(CAPS_ST.has(c.n)?1e6:0)+(BIGC.includes(c.n)?1e5:0)+c.m,K=[];for(const c of [...L].sort((a,b)=>pri(b)-pri(a))){if(CAPS_ST.has(c.n)||!K.some(k=>Math.hypot((k.lon-c.lon)*68.2,(k.lat-c.lat)*111)<THIN_KM))K.push(c)}const keep=new Set(K);return L.filter(c=>keep.has(c))}
+function thinCities(L){return L;const THIN_KM=thinKm();const pri=c=>(CAPS_ST.has(c.n)?1e6:0)+(BIGC.includes(c.n)?1e5:0)+c.m,K=[];for(const c of [...L].sort((a,b)=>pri(b)-pri(a))){if(CAPS_ST.has(c.n)||!K.some(k=>Math.hypot((k.lon-c.lon)*68.2,(k.lat-c.lat)*111)<THIN_KM))K.push(c)}const keep=new Set(K);return L.filter(c=>keep.has(c))}
 function makeAll(){const L=thinCities(CITIES.map(c=>({n:c[0],lon:c[1],lat:c[2],m:MASS[c[0]]||5,co:'PL'})).concat(FC.map(f=>({n:f[0],lon:f[1],lat:f[2],m:f[4]*FMASS,co:f[3]}))));
 allSt=L.map((c,i)=>({id:i,name:c.n,lon:c.lon,lat:c.lat,m:c.m,co:c.co,cc:c.co===HOME?null:CO[c.co].c,label:labelFor(c.n),shape:CAPS_ST.has(c.n)?'ring':(SH[i%SHB]==='ring'?SH[(i+1)%SHB]:SH[i%SHB]),q:[],t:0,over:0}));
 // W obrębi kraju żadne dwa miasta nie dostają tego samego znaczka (jeśli kształtów starcza)
@@ -481,13 +485,13 @@ C.addEventListener('pointerup',e=>{if(over)return;ptrs.delete(e.pointerId);if(pi
 if(mode==='T'&&drag){const d=drag;drag=null;const x=q.x,y=q.y;if(Math.hypot(x-d.x0,y-d.y0)<10){if(d.tr)selTrack(trackAt(x,y));return}
 if(d.src){if(s){if(s!==d.src)link(d.src,s)}else{const J2=hitJ(x,y);if(J2){if(J2!==d.src)link(d.src,J2)}else{const t2=trackAt(x,y);if(t2){const u=projU(t2,x,y);if(u>.12&&u<.88&&!d.src.pseudo)link(d.src,{tr:t2,u})}}}}
 else{if(s)link({tr:d.tr,u:d.u},s);else toast('Odbicie zakończ na stacji')}}
-else if(mode==='T'){selTrack(trackAt(q.x,q.y))}
+else if(mode==='T'){if(!s&&!hitJ(q.x,q.y)&&!trackAt(q.x,q.y)){openTab('T')}else selTrack(trackAt(q.x,q.y))}
 else if(drag&&drag.move){const d=drag;drag=null;moveStop(d.src,s)}
 else if(drag&&Math.hypot(q.x-drag.x0,q.y-drag.y0)>=10){const d=drag;clearTimeout(d.timer);drag=null;lineDrag(d,s,q)}
 else if(mode==='S'){drag=null;if(s){selS=s;SSIG='';s.flash=1}else{selS=null;openTab('S')}}
  else if(mode==='N'&&s&&tab===null){drag=null;openTab('S');selS=s;SSIG='';s.flash=1;renderS()}
-else if(mode==='E'){if(drag)clearTimeout(drag.timer);drag=null;editTap(q.x,q.y,s)}
-else if(mode==='R'){drag=null;if(!s){if(!draft.length){const r=routeAt(q.x,q.y);if(r)selRoute(r)}return}s.flash=1;if(!draft.length){draft.push(s);draft.taps=new Set([s.id])}else{const l=draft[draft.length-1];if(s===l)return;const p=path(l,s);if(!p)return toast('Brak toru do tej stacji');draft.push(...p.slice(1));draft.taps.add(s.id)}}});
+else if(mode==='E'){if(drag)clearTimeout(drag.timer);drag=null;if(!s&&!routeAt(q.x,q.y))openTab('L');else editTap(q.x,q.y,s)}
+else if(mode==='R'){drag=null;if(!s){if(!draft.length){const r=routeAt(q.x,q.y);if(r)selRoute(r);else openTab('L')}return}s.flash=1;if(!draft.length){draft.push(s);draft.taps=new Set([s.id])}else{const l=draft[draft.length-1];if(s===l)return;const p=path(l,s);if(!p)return toast('Brak toru do tej stacji');draft.push(...p.slice(1));draft.taps.add(s.id)}}});
 $('bT').onclick=()=>setMode('T');$('bR').onclick=()=>setMode('R');$('bNo').onclick=()=>draft=[];
 $('bOk').onclick=()=>{if(draft.length<2)return toast('Wybierz co najmniej 2 stacje');if(routes.length>=MAXR)return toast('Maksymalnie '+MAXR+' tras');if(!canAutoTrain())return noTrainMsg();
 const tp=draft.taps||new Set();const r={stops:draft.slice(),color:nextCol(),skip:new Set(draft.filter(x=>!x.pseudo&&!tp.has(x.id)).map(x=>x.id))};routes.push(r);draft=[];const ok=autoTrain(r);renderChips();if(!ok)toast('Nowa linia utworzona. Przypisz pociąg w zakładce Pociągi')};
@@ -495,7 +499,7 @@ const tp=draft.taps||new Set();const r={stops:draft.slice(),color:nextCol(),skip
 // (przyciski wyboru linii renderowane są niżej w renderChips)
 function nextCol(){return COL.find(c=>!routes.some(r=>r.color===c))||'#888'}
 // Kolorowe kółka wyboru istniejących linii (widoczne w trybach R i E)
-function renderChips(){const c=$('chips');c.innerHTML='';routes.forEach(r=>{const b=document.createElement('button'),x=r===sel&&mode==='E';b.style.background=r.color;b.className=r===sel?'on':'';b.textContent=x?'✕':String(trains.filter(t=>trR(t)===r).length);b.title=x?'Usuń linię':'Wybierz linię';b.onclick=()=>{if(x)delRoute(r);else{if(tab!=='L')openTab('L');selRoute(r)}};c.appendChild(b)});const a=document.createElement('button');a.className='add';a.textContent='+';a.title='Nowa linia';a.onclick=()=>{if(tab!=='L')openTab('L');setMode('R')};c.appendChild(a);CSIG=chipSig()}
+function renderChips(){const c=$('chips');c.innerHTML='';routes.forEach(r=>{const b=document.createElement('button'),x=r===sel&&mode==='E';b.style.background=r.color;b.className=r===sel?'on':'';b.textContent=x?'✕':String(trains.filter(t=>trR(t)===r).length);b.title=x?'Usuń linię':'Wybierz linię';b.onclick=()=>{if(x)delRoute(r);else{if(tab!=='L')openTab('L');selRoute(r)}};c.appendChild(b)});if(mode==='R'){const d=document.createElement('button');d.className='on draftc';d.style.background=nextCol();d.title='Nowa linia – dotknij stacji (anuluj: dotknij tutaj)';d.textContent='';d.onclick=()=>{if(tab==='L')openTab('L')};c.appendChild(d)}const a=document.createElement('button');a.className='add';a.textContent='+';a.title='Nowa linia';a.onclick=()=>{if(tab!=='L')openTab('L');setMode('R')};c.appendChild(a);CSIG=chipSig()}
 let CSIG='';const chipSig=()=>routes.map(r=>r.color+trains.filter(t=>trR(t)===r).length).join('|')+'#'+(sel?routes.indexOf(sel):-1)+mode;
 setInterval(()=>{if(chipSig()!==CSIG)renderChips()},350);setInterval(()=>document.body.classList.toggle('hasdraft',draft.length>0),120);
 // Zaznacza linię do edycji
@@ -580,12 +584,12 @@ V.push(I)}
 V.push(Sg[n-1][1]);
 // końce linii zbiegają się w środku stacji (dzięki temu przy wielu liniach do jednej stacji nie rozjeżdżają się na boki)
 const c0=T[0],cn=T[n],off0=Math.hypot(V[0].x-c0.x,V[0].y-c0.y)>.6,offn=Math.hypot(V[n].x-cn.x,V[n].y-cn.y)>.6,pts=[],ap=[0];
-if(off0){const dv=dir(Sg[0]),tt=Math.min(20,Math.hypot(V[1].x-V[0].x,V[1].y-V[0].y)/2.5);pts.push({x:c0.x,y:c0.y},{x:V[0].x+dv.x*tt,y:V[0].y+dv.y*tt})}else pts.push(V[0]);
+if(off0){const dv=dir(Sg[0]),tt=Math.min(11*LWFg,Math.hypot(V[1].x-V[0].x,V[1].y-V[0].y)/2.5);pts.push({x:c0.x,y:c0.y},{x:V[0].x+dv.x*tt,y:V[0].y+dv.y*tt})}else pts.push(V[0]);
 for(let k=1;k<n;k++){const dA=dir(Sg[k-1]),dB=dir(Sg[k]),phi=Math.abs(Math.atan2(dA.x*dB.y-dA.y*dB.x,dA.x*dB.x+dA.y*dB.y)),sc=Math.max(0,Math.min(1,(2.4-phi)/1.2)),
 d1=Math.hypot(V[k].x-V[k-1].x,V[k].y-V[k-1].y),d2=Math.hypot(V[k+1].x-V[k].x,V[k+1].y-V[k].y),rr=Math.min(2.5*LWFg,d1/2,d2/2)*sc,
 P={x:V[k].x-dA.x*rr,y:V[k].y-dA.y*rr},Q={x:V[k].x+dB.x*rr,y:V[k].y+dB.y*rr},C=V[k];
 pts.push(P);const m=pts.length;for(let j=1;j<=6;j++){const u=j/6,v=1-u;pts.push({x:v*v*P.x+2*u*v*C.x+u*u*Q.x,y:v*v*P.y+2*u*v*C.y+u*u*Q.y})}ap[k]=m+2}
-if(offn){const dv=dir(Sg[n-1]),tt=Math.min(20,Math.hypot(V[n].x-V[n-1].x,V[n].y-V[n-1].y)/2.5);pts.push({x:V[n].x-dv.x*tt,y:V[n].y-dv.y*tt},{x:cn.x,y:cn.y})}else pts.push(V[n]);ap[n]=pts.length-1;
+if(offn){const dv=dir(Sg[n-1]),tt=Math.min(11*LWFg,Math.hypot(V[n].x-V[n-1].x,V[n].y-V[n-1].y)/2.5);pts.push({x:V[n].x-dv.x*tt,y:V[n].y-dv.y*tt},{x:cn.x,y:cn.y})}else pts.push(V[n]);ap[n]=pts.length-1;
 const cum=[0];for(let i=1;i<pts.length;i++)cum.push(cum[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));
 return{pts,cum,apex:ap.map(i=>cum[i]),total:cum[cum.length-1]}}
 // Punkt i kąt na łamanej w odległości s od początku
@@ -759,7 +763,7 @@ for(const k0 of seg.keys()){if(fl.has(k0))continue;fl.set(k0,1);const stack=[k0]
 return{seg,fl,rs:routes.slice()}}
 function offData(){if(SOC&&SOC.d)return SOC.d;const sig=routes.map(r=>r.stops.map(q=>q.id).join(',')).join(';');if(!OFFD||sig!==OFFSIG||OFFD.rs.length!==routes.length||OFFD.rs.some((r,i)=>r!==routes[i])){OFFSIG=sig;OFFD=buildOff()}if(SOC)SOC.d=OFFD;return OFFD}
 // Przesunięcie linii (px) w układzie kanonicznym odcinka, gdy kilka linii biegnie tym samym odcinkiem – rozsuwa je obok siebie
-function segOff(r,a,b){const D=offData(),k=segKey(a,b),u=D.seg.get(k),i=u?u.indexOf(r):-1;return i<0?0:(i-(u.length-1)/2)*4*LWFg*(D.fl.get(k)||1)}
+function segOff(r,a,b){const D=offData(),k=segKey(a,b),u=D.seg.get(k),i=u?u.indexOf(r):-1;return i<0?0:(i-(u.length-1)/2)*4.5*LWFg*(D.fl.get(k)||1)}
 // Punkt na odcinku a–b w ułamku t z przesunięciem bocznym off; kąt zawsze zgodny z kierunkiem jazdy
 function pt(a,b,t,off){let f=a.id>b.id;if(f){[a,b]=[b,a];t=1-t}const dx=b.x-a.x,dy=b.y-a.y,L=Math.hypot(dx,dy)||1;return{x:a.x+dx*t-dy/L*off,y:a.y+dy*t+dx/L*off,ang:Math.atan2(dy,dx)+(f?Math.PI:0)}}
 // Rysuje symbol miasta (kształt t, środek x,y, rozmiar r)
@@ -841,9 +845,10 @@ for(const pl of NB.map(n=>n[3]).concat(NX.map(n=>n[3])).concat(HOME==='PL'&&!PIC
 for(const n of NB.concat(HOME==='PL'&&!PICK?[]:POL.map(p=>[0,0,0,p,'PL'])))if(n[4]&&(PICK||(n[4]!==HOME&&CO[n[4]].on))){X.save();X.globalAlpha=PICK?(NOSTART.has(n[4])?.05:n[4]===PICK.sel?.5:n[4]===PICK.hover?.34:.16):.09;X.fillStyle=CO[n[4]].c;X.beginPath();n[3].forEach((p,i)=>X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S));X.closePath();X.fill();X.restore()}
 X.save();X.setLineDash([6/Z,5/Z]);X.lineWidth=.75/Z;X.strokeStyle=fg;X.globalAlpha=.35;X.lineJoin='round';
 for(const pl of nbLines()){X.beginPath();pl.forEach((p,i)=>{X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S)});X.stroke()}
+const wrapN=(t,mx)=>{if(t.length<=mx||!t.includes(' '))return[t];const out=[''];for(const x of t.split(' ')){const c=out[out.length-1];if(c&&(c+' '+x).length>mx)out.push(x);else out[out.length-1]=c?c+' '+x:x}return out},nbF=()=>Math.max(.72,Math.min(1,.72+.28*(Z/ZMIN-1)/.8));
 X.setLineDash([]);X.fillStyle=fg;X.globalAlpha=.4;X.font='8px system-ui';X.textAlign='center';X.textBaseline='middle';
-LP[HOME]=null;for(const n of NB.concat(HOME==='PL'&&!PICK?[]:[PLN]))if(n[0]&&(PICK||n[4]!==HOME)){const co=CO[n[4]],txt=(PICK||co.on||n[4]!==UNLK)?cl(n[0]):cl(n[0])+' · '+fm(co.cost)+' '+U(),l=nbLabel(n,txt);LP[n[4]]=l;if(l){X.save();X.translate(l.x,l.y);X.scale(1/Z,1/Z);if(l.v)X.rotate(-Math.PI/2);if(PICK)X.font='bold 10px system-ui';X.fillStyle=(PICK&&!NOSTART.has(n[4]))||(!PICK&&co.on)?co.c:fg;X.globalAlpha=PICK?(NOSTART.has(n[4])?.4:.95):co.on?.8:.4;X.fillText(txt,0,0);X.restore()}}
-for(const n of NX)if(n[0]){const l=nbLabel(n,cl(n[0]));if(l){X.save();X.translate(l.x,l.y);X.scale(1/Z,1/Z);if(l.v)X.rotate(-Math.PI/2);X.fillStyle=fg;X.globalAlpha=.4;X.fillText(cl(n[0]),0,0);X.restore()}}
+LP[HOME]=null;for(const n of NB.concat(HOME==='PL'&&!PICK?[]:[PLN]))if(n[0]&&(PICK||n[4]!==HOME)){const co=CO[n[4]],txt=(PICK||co.on||n[4]!==UNLK)?cl(n[0]):cl(n[0])+' · '+fm(co.cost)+' '+U(),l=nbLabel(n,txt);LP[n[4]]=l;if(l){X.save();X.translate(l.x,l.y);X.scale(1/Z,1/Z);if(!PICK){const f=nbF();X.scale(f,f)}if(l.v)X.rotate(-Math.PI/2);if(PICK)X.font='bold 10px system-ui';X.fillStyle=(PICK&&!NOSTART.has(n[4]))||(!PICK&&co.on)?co.c:fg;X.globalAlpha=PICK?(NOSTART.has(n[4])?.4:.95):co.on?.8:.4;{const ls=wrapN(txt,PICK?30:11);ls.forEach((ln,i)=>X.fillText(ln,0,(i-(ls.length-1)/2)*9.5))}X.restore()}}
+for(const n of NX)if(n[0]){const l=nbLabel(n,cl(n[0]));if(l){X.save();X.translate(l.x,l.y);X.scale(1/Z,1/Z);{const f=nbF();X.scale(f,f)}if(l.v)X.rotate(-Math.PI/2);X.fillStyle=fg;X.globalAlpha=.4;{const ls=wrapN(cl(n[0]),11);ls.forEach((ln,i)=>X.fillText(ln,0,(i-(ls.length-1)/2)*9.5))}X.restore()}}
 X.restore();X.fillStyle=land;X.strokeStyle=tk;X.lineWidth=1.2/Z;X.lineJoin='round';for(const pl of PICK?[]:homePolys()){X.beginPath();pl.forEach((p,i)=>X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S));X.closePath();X.fill();X.stroke()}
 if(PICK){for(const k of [PICK.hover,PICK.sel]){if(!k)continue;X.strokeStyle=CO[k].c;X.lineWidth=1.3/Z;X.lineJoin='round';for(const pl of (k==='PL'?POL:NB.filter(n=>n[4]===k).map(n=>n[3]))){X.beginPath();pl.forEach((p,i)=>X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S));X.closePath();X.stroke()}}X.restore();return}
 X.lineCap='round';X.lineJoin='round';
@@ -856,7 +861,7 @@ const LWF=.62*Math.pow(Math.max(Z,1),-.35);LWFg=LWF; // wersja na telefon: cień
 for(const t of tracks){X.strokeStyle=t===selT?'#e63946':tcol(t);X.lineWidth=((t===selT?6:(mode==='T'?(LD.get(t)?5:4):2))+((t.lanes||1)-1)*(mode==='T'?3:1.5))*LWF;X.beginPath();X.moveTo(t.a.x,t.a.y);X.lineTo(t.b.x,t.b.y);X.stroke()}
 X.globalAlpha=mode==='S'&&!selS?.35:(tab==='F'||NDRAG)?.3:1;routes.forEach(r=>{if(r.stops.length<2||mode==='T')return;if(SF&&!servesS(r,selS))return;if((tab==='F'||NDRAG))X.globalAlpha=r===dropR?1:.3;const RP=roundPath(r.stops,r,null);X.strokeStyle=r.color;X.lineWidth=(r===dropR?10:r===sel?7:4)*LWF;X.beginPath();RP.pts.forEach((q,i)=>X[i?'lineTo':'moveTo'](q.x,q.y));X.stroke()});X.globalAlpha=1;
 if(draft.length){X.strokeStyle=nextCol();X.lineWidth=4*LWF;X.setLineDash([8,6]);X.beginPath();draft.forEach((s,i)=>X[i?'lineTo':'moveTo'](s.x,s.y));X.stroke();X.setLineDash([])}
-X.fillStyle=fg;for(const J of junctions){if(tracks.reduce((n,t)=>n+(t.a===J||t.b===J),0)<3)continue;X.beginPath();X.arc(J.x,J.y,3,0,7);X.fill()}
+X.fillStyle=fg;for(const J of junctions){if(tracks.reduce((n,t)=>n+(t.a===J||t.b===J),0)<3)continue;X.beginPath();X.arc(J.x,J.y,2.4*LWFg,0,7);X.fill()}
 if(drag){X.strokeStyle=fg;X.lineWidth=2;X.setLineDash([4,5]);X.beginPath();X.moveTo(drag.from.x,drag.from.y);X.lineTo(drag.x,drag.y);X.stroke();X.setLineDash([])
 if(drag.move){X.save();X.globalAlpha=.85;X.strokeStyle=sel?sel.color:fg;X.lineWidth=3;X.beginPath();X.arc(drag.x,drag.y,14,0,7);X.stroke();X.restore()}
 if(mode==='T'&&Math.hypot(drag.x-drag.x0,drag.y-drag.y0)>=10){const from=drag.src||tmpJ({tr:drag.tr,u:drag.u}),tg=hit(drag.x,drag.y)||hitJ(drag.x,drag.y)||{lon:14+(drag.x-ox)/(.64*S),lat:55-(drag.y-oy)/S};if(tg!==from){const c=trackCost(from,tg);X.save();X.translate(drag.x,drag.y);X.scale(1/Z,1/Z);X.font='bold 13px system-ui';const lf=panX+drag.x*Z>W-110;X.textAlign=lf?'right':'left';X.textBaseline='bottom';const tx=fm(c)+' zł',dx=lf?-16:16;X.lineWidth=4;X.strokeStyle=bg;X.lineJoin='round';X.strokeText(tx,dx,-14);X.fillStyle=money<c?'#e63946':fg;X.fillText(tx,dx,-14);X.restore()}}}
