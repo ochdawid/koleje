@@ -162,9 +162,21 @@ button{font-size:11px!important;padding:4px 11px!important}
 #rv{top:calc(66px + env(safe-area-inset-top,0px))!important;left:calc(env(safe-area-inset-left,0px) + 76px)!important}
 #bAll{top:calc(14px + env(safe-area-inset-top,0px))!important}#bRestart{top:calc(14px + env(safe-area-inset-top,0px))!important}
 }
+
+/* === poprawki 2 === */
+#tF,#tS,#tT,#tL,#tP{display:none}
+#tabs:has(#bCh[style*="none"]){display:none}
+#leg,#hint{display:none!important}
+#pL #bR,#pL #bE,#pL #bStop,#pL #bTr,#pL #bTrF,#pL #bWg,#pL #bSell{display:none!important}
+body:not(.hasdraft) #pL #bOk,body:not(.hasdraft) #pL #bNo{display:none!important}
+#rinfo{overflow-x:auto;max-width:min(96vw,720px)!important;gap:2px!important;padding:5px 12px 6px!important;touch-action:pan-x}
+#rinfo .rdg{max-width:100%;overflow-x:auto;touch-action:pan-x}
+#rinfo .rsum{display:flex;align-items:center;gap:14px;font-size:12px!important;opacity:1!important;font-weight:600;white-space:nowrap}
+#rinfo .rsi{display:inline-flex;align-items:center;gap:5px}
+#rinfo .rsic svg{width:34px;height:auto;display:block}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="hud"><div id="score"></div></div><div id="tl"><button id="bSet" title="Ustawienia" aria-label="Ustawienia">⚙</button><div id="money"></div></div>
+<div id="hud"><div id="score"></div></div><div id="tl"><button id="bSet" title="Ustawienia" aria-label="Ustawienia"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h16M2 14h16"/><circle cx="7" cy="6" r="2.2" fill="var(--ui)"/><circle cx="13" cy="14" r="2.2" fill="var(--ui)"/></svg></button><div id="money"></div></div>
 <div id="leg" style="position:fixed;top:calc(36px + env(safe-area-inset-top,0px));left:8px;font-size:9px;opacity:.55;pointer-events:none"></div>
 <button id="bAll" style="position:fixed;left:50%;transform:translateX(-50%);top:calc(6px + env(safe-area-inset-top,0px));z-index:5;font-size:9px;padding:3px 8px;opacity:.75">Odblokuj wszystkie kraje i miasta</button>
 <button id="bRestart" style="position:fixed;left:calc(50% + 100px);top:calc(6px + env(safe-area-inset-top,0px));z-index:5;font-size:9px;padding:3px 8px;opacity:.75">Restart</button>
@@ -304,7 +316,7 @@ const sym=st.map(s=>[s.x-13*kz,s.y-13*kz,26*kz,26*kz]),que=st.map(s=>[s.x+14*kz,
 for(const s of ord){const w=X.measureText(s.label).width,h=12,big=BIGC.includes(s.name);
 const c=[[-w/2,14],[-w+8,14],[-8,14],[-15-w,-6],[14,6],[-15-w,8],[-15-w,-20],[-w/2,-28],[-w+8,-28],[-w/2,28]];let pick=c[0],best=1e9;
 for(const o of c){const r=[s.x+o[0]*kz,s.y+o[1]*kz,w*kz,h*kz];const lb=s.co!==HOME?[EXT.x0,EXT.x1]:[2,W-2];let sc=(r[0]<lb[0]||r[0]+r[2]>lb[1])?50:0;sc+=sym.filter((q,i)=>st[i]!==s&&ht(r,q)).length*10+rects.filter(q=>ht(r,q)).length*10+que.filter(q=>ht(r,q)).length*10;if(sc<best){best=sc;pick=o;if(sc===0)break}}
-s.lx=s.x+pick[0];s.ly=s.y+pick[1];s.lv=big||(Z>=1.4&&best===0);if(s.lv)rects.push([s.x+pick[0]*kz,s.y+pick[1]*kz,w*kz,h*kz])}}
+s.lx=s.x+pick[0];s.ly=s.y+pick[1];const far=Z<ZMIN*1.4;s.lv=far?CAPS_ST.has(s.name):(big||(Z>=1.4&&best===0));if(s.lv)rects.push([s.x+pick[0]*kz,s.y+pick[1]*kz,w*kz,h*kz])}}
 // Odległość w km (przybliżona, na podstawie stopni geograficznych)
 function km(a,b){return Math.hypot((a.lon-b.lon)*68.2,(a.lat-b.lat)*111)}
 // Tworzy wszystkie 24 stacje (jeszcze niewidoczne – dodawane z czasem przez addStation)
@@ -484,7 +496,7 @@ function nextCol(){return COL.find(c=>!routes.some(r=>r.color===c))||'#888'}
 // Kolorowe kółka wyboru istniejących linii (widoczne w trybach R i E)
 function renderChips(){const c=$('chips');c.innerHTML='';routes.forEach(r=>{const b=document.createElement('button'),x=r===sel&&mode==='E';b.style.background=r.color;b.className=r===sel?'on':'';b.textContent=x?'✕':String(trains.filter(t=>trR(t)===r).length);b.title=x?'Usuń linię':'Wybierz linię';b.onclick=()=>{if(x)delRoute(r);else{if(tab!=='L')openTab('L');selRoute(r)}};c.appendChild(b)});const a=document.createElement('button');a.className='add';a.textContent='+';a.title='Nowa linia';a.onclick=()=>{if(tab!=='L')openTab('L');setMode('R')};c.appendChild(a);CSIG=chipSig()}
 let CSIG='';const chipSig=()=>routes.map(r=>r.color+trains.filter(t=>trR(t)===r).length).join('|')+'#'+(sel?routes.indexOf(sel):-1)+mode;
-setInterval(()=>{if(chipSig()!==CSIG)renderChips()},350);
+setInterval(()=>{if(chipSig()!==CSIG)renderChips()},350);setInterval(()=>document.body.classList.toggle('hasdraft',draft.length>0),120);
 // Zaznacza linię do edycji
 function selRoute(r){if(mode!=='E')setMode('E');sel=r;showEdit(true);$('hint').textContent='Przeciągnij koniec linii do stacji (przedłużenie lub skrócenie), albo punkt na linii do stacji (przystanek w środku). Przeciągnięcie od innej stacji tworzy nową linię. ✕ na kółku linii usuwa ją.';renderChips()}
 // Trafienie w odcinek linii (z uwzględnieniem przesunięcia linii równoległych); zwraca najbliższy odcinek
@@ -569,7 +581,7 @@ V.push(Sg[n-1][1]);
 const c0=T[0],cn=T[n],off0=Math.hypot(V[0].x-c0.x,V[0].y-c0.y)>.6,offn=Math.hypot(V[n].x-cn.x,V[n].y-cn.y)>.6,pts=[],ap=[0];
 if(off0){const dv=dir(Sg[0]),tt=Math.min(20,Math.hypot(V[1].x-V[0].x,V[1].y-V[0].y)/2.5);pts.push({x:c0.x,y:c0.y},{x:V[0].x+dv.x*tt,y:V[0].y+dv.y*tt})}else pts.push(V[0]);
 for(let k=1;k<n;k++){const dA=dir(Sg[k-1]),dB=dir(Sg[k]),phi=Math.abs(Math.atan2(dA.x*dB.y-dA.y*dB.x,dA.x*dB.x+dA.y*dB.y)),sc=Math.max(0,Math.min(1,(2.4-phi)/1.2)),
-d1=Math.hypot(V[k].x-V[k-1].x,V[k].y-V[k-1].y),d2=Math.hypot(V[k+1].x-V[k].x,V[k+1].y-V[k].y),rr=Math.min(14,d1/2,d2/2)*sc,
+d1=Math.hypot(V[k].x-V[k-1].x,V[k].y-V[k-1].y),d2=Math.hypot(V[k+1].x-V[k].x,V[k+1].y-V[k].y),rr=Math.min(2.5*LWFg,d1/2,d2/2)*sc,
 P={x:V[k].x-dA.x*rr,y:V[k].y-dA.y*rr},Q={x:V[k].x+dB.x*rr,y:V[k].y+dB.y*rr},C=V[k];
 pts.push(P);const m=pts.length;for(let j=1;j<=6;j++){const u=j/6,v=1-u;pts.push({x:v*v*P.x+2*u*v*C.x+u*u*Q.x,y:v*v*P.y+2*u*v*C.y+u*u*Q.y})}ap[k]=m+2}
 if(offn){const dv=dir(Sg[n-1]),tt=Math.min(20,Math.hypot(V[n].x-V[n-1].x,V[n].y-V[n-1].y)/2.5);pts.push({x:V[n].x-dv.x*tt,y:V[n].y-dv.y*tt},{x:cn.x,y:cn.y})}else pts.push(V[n]);ap[n]=pts.length-1;
@@ -667,14 +679,15 @@ let L=0;for(let i=1;i<R.stops.length;i++)L+=km(R.stops[i-1],R.stops[i]);
 const mine=trains.filter(t=>trR(t)===R),nf=mine.filter(t=>t.fast).length;
 const fmtM=m=>{m=Math.round(m);return m>=60?Math.floor(m/60)+' h '+(m%60)+' min':m+' min'};let stopsN=0;for(let i=0;i<R.stops.length;i++)if(!passes(R,i))stopsN++;
 const effLen=t=>{let e=0;for(let i=1;i<R.stops.length;i++){const a=R.stops[i-1],b=R.stops[i],k=trackOf(a,b);e+=km(a,b)/spdX(t,k?k.lanes||1:1)}return e};const cyc=t=>2*effLen(t)/TRAIN_KMS+2*stopsN*.5;let rate=0;for(const t of mine)rate+=1/cyc(t);
-const sumTxt='Długość: '+Math.round(L)+' km · Przejazd standardowym: '+fmtM(L/90*60)+' · '+(nf?'Przejazd ekspresowym: '+fmtM(L/180*60)+' · ':'')+(mine.some(t=>t.ultra)?'Przejazd ultra express: '+fmtM(effLen({fast:true,ultra:true})/90*60)+' · ':'')+(rate>0?'Odjazd co ok. '+fmtM(15/rate)+' (w jednym kierunku)':'Brak pociągów na linii');
-const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),ns='http://www.w3.org/2000/svg',GAP=46,Y0=24,X0=24;
-const ys=S.map((q,i)=>Y0+i*GAP),H=ys[ys.length-1]+Y0,W=X0+22+Math.max(...S.map(q=>q.name.length))*7.4+12;
-let h='<svg xmlns="'+ns+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'"><line x1="'+X0+'" y1="'+ys[0]+'" x2="'+X0+'" y2="'+ys[ys.length-1]+'" stroke="'+R.color+'" stroke-width="8" stroke-linecap="round"/>';
-S.forEach((q,i)=>{const e=i===0||i===S.length-1,l=lab(q,i);if(l)h+='<circle cx="'+X0+'" cy="'+ys[i]+'" r="'+(e?9:7)+'" fill="var(--bg,#fff)" stroke="'+R.color+'" stroke-width="'+(e?5:4)+'"/><text x="'+(X0+18)+'" y="'+(ys[i]+4)+'" font-size="12" font-weight="'+(e?700:500)+'" fill="currentColor">'+esc(q.name)+'</text>';else h+='<circle cx="'+X0+'" cy="'+ys[i]+'" r="4" fill="var(--bg,#fff)" stroke="'+R.color+'" stroke-width="2"/><text x="'+(X0+18)+'" y="'+(ys[i]+4)+'" font-size="11" fill="currentColor" opacity=".55">'+esc(q.name)+'</text>'});
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'),ns='http://www.w3.org/2000/svg',GX=62,X0=18,Y0=46;
+const W=X0+(S.length-1)*GX+70,H=Y0+14,xs=S.map((q,i)=>X0+i*GX);
+let h='<svg xmlns="'+ns+'" width="'+W+'" height="'+H+'" viewBox="0 0 '+W+' '+H+'" style="flex:none"><line x1="'+xs[0]+'" y1="'+Y0+'" x2="'+xs[xs.length-1]+'" y2="'+Y0+'" stroke="'+R.color+'" stroke-width="6" stroke-linecap="round"/>';
+S.forEach((q,i)=>{const e=i===0||i===S.length-1,l=lab(q,i),x=xs[i];if(l)h+='<circle cx="'+x+'" cy="'+Y0+'" r="'+(e?7:5.5)+'" fill="var(--bg,#fff)" stroke="'+R.color+'" stroke-width="'+(e?4:3)+'"/><text transform="translate('+(x+3)+','+(Y0-11)+') rotate(-32)" font-size="9.5" font-weight="'+(e?700:500)+'" fill="currentColor">'+esc(q.name)+'</text>';else h+='<circle cx="'+x+'" cy="'+Y0+'" r="3" fill="var(--bg,#fff)" stroke="'+R.color+'" stroke-width="2"/>'});
 h+='</svg>';
-const rv=$('rv');rv.innerHTML=h;rv.style.display='block';
-d.innerHTML='<div class="rsum"></div>';d.querySelector('.rsum').textContent=sumTxt;d.style.display='flex'}
+const ic=(k,t)=>'<span class="rsi"><span class="rsic">'+ICO[k]+'</span>'+fmtM(t)+'</span>';
+const sumH='<span class="rsi"><b>↔</b> '+Math.round(L)+' km</span>'+ic('n',L/90*60)+(nf?ic('f',L/180*60):'')+(mine.some(t=>t.ultra)?ic('u',effLen({fast:true,ultra:true})/90*60):'');
+$('rv').style.display='none';
+d.innerHTML='<div class="rdg"></div><div class="rsum">'+sumH+'</div>';d.querySelector('.rdg').innerHTML=h;d.style.display='flex'}
 setInterval(renderRI,250);
 setInterval(()=>{if(tab==='F'&&fsig()!==FSIG)renderF()},300);$('bAll').onclick=unlockAll;
 
@@ -825,13 +838,13 @@ X.fillStyle=sea;X.fillRect(ox-26.5*.64*S,oy-17*S,(41.5+12.5)*.64*S,(72-41.5)*S);
 X.fillStyle=bg;X.strokeStyle=bg;X.lineWidth=1.5/Z;X.lineJoin='round';
 for(const pl of NB.map(n=>n[3]).concat(NX.map(n=>n[3])).concat(HOME==='PL'&&!PICK?[]:POL)){poly(pl);X.fill();X.stroke()}}
 for(const n of NB.concat(HOME==='PL'&&!PICK?[]:POL.map(p=>[0,0,0,p,'PL'])))if(n[4]&&(PICK||(n[4]!==HOME&&CO[n[4]].on))){X.save();X.globalAlpha=PICK?(NOSTART.has(n[4])?.05:n[4]===PICK.sel?.5:n[4]===PICK.hover?.34:.16):.09;X.fillStyle=CO[n[4]].c;X.beginPath();n[3].forEach((p,i)=>X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S));X.closePath();X.fill();X.restore()}
-X.save();X.setLineDash([5,5]);X.lineWidth=1;X.strokeStyle=fg;X.globalAlpha=.35;X.lineJoin='round';
+X.save();X.setLineDash([6/Z,5/Z]);X.lineWidth=.75/Z;X.strokeStyle=fg;X.globalAlpha=.35;X.lineJoin='round';
 for(const pl of nbLines()){X.beginPath();pl.forEach((p,i)=>{X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S)});X.stroke()}
 X.setLineDash([]);X.fillStyle=fg;X.globalAlpha=.4;X.font='8px system-ui';X.textAlign='center';X.textBaseline='middle';
 LP[HOME]=null;for(const n of NB.concat(HOME==='PL'&&!PICK?[]:[PLN]))if(n[0]&&(PICK||n[4]!==HOME)){const co=CO[n[4]],txt=(PICK||co.on||n[4]!==UNLK)?cl(n[0]):cl(n[0])+' · '+fm(co.cost)+' '+U(),l=nbLabel(n,txt);LP[n[4]]=l;if(l){X.save();X.translate(l.x,l.y);X.scale(1/Z,1/Z);if(l.v)X.rotate(-Math.PI/2);if(PICK)X.font='bold 10px system-ui';X.fillStyle=(PICK&&!NOSTART.has(n[4]))||(!PICK&&co.on)?co.c:fg;X.globalAlpha=PICK?(NOSTART.has(n[4])?.4:.95):co.on?.8:.4;X.fillText(txt,0,0);X.restore()}}
 for(const n of NX)if(n[0]){const l=nbLabel(n,cl(n[0]));if(l){X.save();X.translate(l.x,l.y);X.scale(1/Z,1/Z);if(l.v)X.rotate(-Math.PI/2);X.fillStyle=fg;X.globalAlpha=.4;X.fillText(cl(n[0]),0,0);X.restore()}}
-X.restore();X.fillStyle=land;X.strokeStyle=tk;X.lineWidth=1.5;X.lineJoin='round';for(const pl of PICK?[]:homePolys()){X.beginPath();pl.forEach((p,i)=>X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S));X.closePath();X.fill();X.stroke()}
-if(PICK){for(const k of [PICK.hover,PICK.sel]){if(!k)continue;X.strokeStyle=CO[k].c;X.lineWidth=2.5/Z;X.lineJoin='round';for(const pl of (k==='PL'?POL:NB.filter(n=>n[4]===k).map(n=>n[3]))){X.beginPath();pl.forEach((p,i)=>X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S));X.closePath();X.stroke()}}X.restore();return}
+X.restore();X.fillStyle=land;X.strokeStyle=tk;X.lineWidth=1.2/Z;X.lineJoin='round';for(const pl of PICK?[]:homePolys()){X.beginPath();pl.forEach((p,i)=>X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S));X.closePath();X.fill();X.stroke()}
+if(PICK){for(const k of [PICK.hover,PICK.sel]){if(!k)continue;X.strokeStyle=CO[k].c;X.lineWidth=1.3/Z;X.lineJoin='round';for(const pl of (k==='PL'?POL:NB.filter(n=>n[4]===k).map(n=>n[3]))){X.beginPath();pl.forEach((p,i)=>X[i?'lineTo':'moveTo'](ox+(p[0]-14)*.64*S,oy+(55-p[1])*S));X.closePath();X.stroke()}}X.restore();return}
 X.lineCap='round';X.lineJoin='round';
 const SF=mode==='S'&&selS;
 // Zakładka „Trasy”: tory zabarwione wg obciążenia = liczba pociągów jeżdżących po odcinku (na tor jazdy); pełny czerwony przy LOADMAX
@@ -850,22 +863,22 @@ const TF=(tab==='F'||NDRAG),TS=(TF?1.5:1)*.62*Math.pow(Math.max(Z,1),-.4);for(co
 tr.sp={x:p.x,y:p.y};X.save();X.translate(p.x,p.y);X.rotate(p.ang);X.scale(TS,TS);X.fillStyle=tr.r.color;X.strokeStyle=bg;X.lineWidth=2;X.beginPath();if(tr.fast)X.roundRect(-15,-5,30,10,5);else X.roundRect(-11,-5,22,10,3);X.fill();X.stroke();if(TF&&(tr===selTr||tr===dropT)){X.strokeStyle='#e63946';X.lineWidth=2.5;X.stroke()}if(tr.fast){X.strokeStyle='rgba(255,255,255,.75)';X.lineWidth=1.5;X.beginPath();X.moveTo(8,-4);X.lineTo(5,4);X.moveTo(12,-4);X.lineTo(9,4);if(tr.ultra){X.moveTo(4,-4);X.lineTo(1,4)}X.stroke()}X.restore();
 X.fillStyle='#fff';X.font='bold '+9*TS+'px system-ui';X.textAlign='center';X.textBaseline='middle';X.fillText(Math.min(capT(tr),tr.pax.length),p.x,p.y+.5)}
 {const nx=[];if(!CHOOSE&&nextCity<PLORD.length)nx.push([allSt[PLORD[nextCity]],Math.min(1,spawnT/STATION_EVERY)]);for(const k in CO){const c=CO[k];if(!CHOOSE&&c.on&&c.q.length)nx.push([c.q[0],Math.max(0,Math.min(1,1-c.t/(STATION_EVERY*1.5)))])}
-for(const [s,f] of nx){if(!s||SF||s.x===undefined)continue;X.save();const kz=(Math.pow(Z,-.5)*PSC);X.translate(s.x,s.y);X.scale(kz,kz);const pu=.5+.5*Math.sin(performance.now()/400);X.globalAlpha=.5+.35*pu;const cl=s.cc||fg;X.fillStyle=cl;X.strokeStyle=cl;X.beginPath();X.arc(0,0,3.5,0,7);X.fill();X.lineWidth=1.5;X.setLineDash([2,3]);X.beginPath();X.arc(0,0,9,0,7);X.stroke();X.setLineDash([]);X.lineWidth=2.5;X.beginPath();X.arc(0,0,9,-Math.PI/2,-Math.PI/2+f*6.2832);X.stroke();X.restore()}}
-if(CHOOSE&&CHP&&!SF){const kz=(Math.pow(Z,-.5)*PSC);for(const k in CO){const c=CO[k];if(!c.on)continue;const act=TOK>0;for(const s of cand(k)){if(s.x===undefined)continue;X.save();X.translate(s.x,s.y);X.scale(kz,kz);X.globalAlpha=act?.9:.3;X.strokeStyle=X.fillStyle=(s.cc||fg);X.lineWidth=act?2:1;X.beginPath();X.arc(0,0,act?6:2.5,0,7);if(act)X.stroke();else X.fill();if(Z>=1.8&&s!==CHI){X.globalAlpha=act?.9:.5;X.font=(act?'600 ':'')+'8px system-ui';X.textAlign='center';X.fillText(labelFor(s.name),0,15)}if(s===CHI){X.globalAlpha=1;X.lineWidth=3;X.beginPath();X.arc(0,0,12,0,7);X.stroke();X.font='bold 11px system-ui';X.textAlign='center';X.fillText(labelFor(s.name),0,-18)}X.restore()}}}
-for(const s of st){X.save();if(SF&&!SREACH.has(s))X.globalAlpha=.22;else if(mode==='T')X.globalAlpha=.45;else if((tab==='F'||NDRAG))X.globalAlpha=.3;const kz=(Math.pow(Z,-.5)*PSC);X.translate(s.x,s.y);X.scale(kz,kz);X.translate(-s.x,-s.y);const inS=sel&&sel.stops.includes(s),sk=inS&&sel.skip&&sel.skip.has(s.id)&&s!==sel.stops[0]&&s!==sel.stops[sel.stops.length-1],inD=(inS&&!sk)||inDraft(s)||(SF&&s===selS),dc=inS?sel.color:nextCol();if((mode==='R'||mode==='E')&&!inS&&!inDraft(s))X.globalAlpha=.45;const isRS=mode==='E'&&sel&&inS&&!sk;
+for(const [s,f] of nx){if(!s||SF||s.x===undefined)continue;X.save();const kz=(Math.pow(Z,-.5)*PSC*Math.max(.4,Math.min(1,Z/3)));X.translate(s.x,s.y);X.scale(kz,kz);const pu=.5+.5*Math.sin(performance.now()/400);X.globalAlpha=.5+.35*pu;const cl=s.cc||fg;X.fillStyle=cl;X.strokeStyle=cl;X.beginPath();X.arc(0,0,3.5,0,7);X.fill();X.lineWidth=1.5;X.setLineDash([2,3]);X.beginPath();X.arc(0,0,9,0,7);X.stroke();X.setLineDash([]);X.lineWidth=2.5;X.beginPath();X.arc(0,0,9,-Math.PI/2,-Math.PI/2+f*6.2832);X.stroke();X.restore()}}
+if(CHOOSE&&CHP&&!SF){const kz=(Math.pow(Z,-.5)*PSC*Math.max(.4,Math.min(1,Z/3)));for(const k in CO){const c=CO[k];if(!c.on)continue;const act=TOK>0;for(const s of cand(k)){if(s.x===undefined)continue;X.save();X.translate(s.x,s.y);X.scale(kz,kz);X.globalAlpha=act?.9:.3;X.strokeStyle=X.fillStyle=(s.cc||fg);X.lineWidth=act?2:1;X.beginPath();X.arc(0,0,act?6:2.5,0,7);if(act)X.stroke();else X.fill();if(Z>=1.8&&s!==CHI){X.globalAlpha=act?.9:.5;X.font=(act?'600 ':'')+'8px system-ui';X.textAlign='center';X.fillText(labelFor(s.name),0,15)}if(s===CHI){X.globalAlpha=1;X.lineWidth=3;X.beginPath();X.arc(0,0,12,0,7);X.stroke();X.font='bold 11px system-ui';X.textAlign='center';X.fillText(labelFor(s.name),0,-18)}X.restore()}}}
+for(const s of st){X.save();if(SF&&!SREACH.has(s))X.globalAlpha=.22;else if(mode==='T')X.globalAlpha=.45;else if((tab==='F'||NDRAG))X.globalAlpha=.3;const kz=(Math.pow(Z,-.5)*PSC*Math.max(.4,Math.min(1,Z/3)));X.translate(s.x,s.y);X.scale(kz,kz);X.translate(-s.x,-s.y);const inS=sel&&sel.stops.includes(s),sk=inS&&sel.skip&&sel.skip.has(s.id)&&s!==sel.stops[0]&&s!==sel.stops[sel.stops.length-1],inD=(inS&&!sk)||inDraft(s)||(SF&&s===selS),dc=inS?sel.color:nextCol();if((mode==='R'||mode==='E')&&!inS&&!inDraft(s))X.globalAlpha=.45;const isRS=mode==='E'&&sel&&inS&&!sk;
 if(inD){const pu=.5+.5*Math.sin(performance.now()/250);X.save();X.globalAlpha=.18+.15*pu;X.fillStyle=dc;X.beginPath();X.arc(s.x,s.y,20+3*pu,0,7);X.fill();X.restore()}
 if(s.flash>0){X.save();X.globalAlpha=s.flash*.7;X.strokeStyle=dc;X.lineWidth=3;X.beginPath();X.arc(s.x,s.y,14+(1-s.flash)*26,0,7);X.stroke();X.restore();s.flash=Math.max(0,s.flash-.035)}
 if(sk){X.save();X.strokeStyle=dc;X.lineWidth=2;X.setLineDash([3,3]);X.beginPath();X.arc(s.x,s.y,17,0,7);X.stroke();X.restore()}
 X.fillStyle=bg;X.strokeStyle=inD?dc:(s.cc||fg);X.lineWidth=inD?4:3;const sf=(1+.15*(s.lvl||0))*(isRS?1.25:1);shape(s.shape,s.x,s.y,8.5*sf);X.fill();X.stroke();
 if(s.q.length>=capOf(s)*.75&&!(s.over>0)){const pu=.5+.5*Math.sin(performance.now()/180),fl=s.q.length>capOf(s)*.9;X.save();X.strokeStyle=fl?'#e63946':'#f08a00';X.globalAlpha=.55+.4*pu;X.lineWidth=2.5;X.beginPath();X.arc(s.x,s.y,(13.5+2*pu)*sf,0,7);X.stroke();X.restore()}
 if(s.over>0){X.strokeStyle='#e63946';X.lineWidth=2.5;X.beginPath();X.arc(s.x,s.y,13.5*sf,-Math.PI/2,-Math.PI/2+Math.min(1,s.over/OVER_MAX)*Math.PI*2);X.stroke()}
-const qz=Math.pow(Z,-.5),isSel=SF&&s===selS,nS=isSel?12:Z<3?0:Z>=5.5?6:Math.min(5,Math.round(2+(Z-3)*1.2)),qc={};for(const d of s.q)qc[d]=(qc[d]||0)+1;const qd=Object.keys(qc).map(Number).sort((a,b)=>qc[b]-qc[a]||a-b).slice(0,nS);
+const qz=1,isSel=SF&&s===selS,nS=isSel?12:Z<2.2?0:Z>=4.4?6:Math.min(5,Math.round(2+(Z-2.2)*1.2)),qc={};for(const d of s.q)qc[d]=(qc[d]||0)+1;const qd=Object.keys(qc).map(Number).sort((a,b)=>qc[b]-qc[a]||a-b).slice(0,nS);
 {let cur=0;s.qp=s.qp||{};X.font='bold '+(6.5*qz).toFixed(2)+'px system-ui';
 // Znaczki bez „+N” stoją ciasno (10 px), znaczek z „+N” robi sobie miejsce tylko na swoją liczbę; pozycje wygładzane w czasie
 const cols=nS>=5?3:nS===4?2:Math.max(1,nS);qd.forEach((d,i)=>{if(i%cols===0)cur=0;const ex=qc[d]>1?'+'+(qc[d]-1):'',tw=ex?X.measureText(ex).width+1.5:0,tx=18+cur,ty=-14-Math.floor(i/cols)*13.5;cur+=10*qz+tw;
 let p=s.qp[d];if(!p)p=s.qp[d]={x:tx,y:ty};p.x+=(tx-p.x)*.25;p.y+=(ty-p.y)*.25;const cx=s.x+p.x,cy=s.y+p.y;
 X.fillStyle=allSt[d].cc||fg;shape(allSt[d].shape,cx,cy,3.6*qz);X.fill();if(ex){const ga0=X.globalAlpha;X.globalAlpha=ga0*.8;X.font='bold '+(6.5*qz).toFixed(2)+'px system-ui';X.textAlign='left';X.textBaseline='alphabetic';X.fillText(ex,cx+4.5*qz,cy-3*qz);X.globalAlpha=ga0}})}
-{const rest=Object.keys(qc).map(Number).filter(d=>!qd.includes(d)).reduce((a,d)=>a+qc[d],0);if(rest>0){X.fillStyle=s.q.length>capOf(s)?'#e63946':fg;X.font='bold '+(10*qz).toFixed(2)+'px system-ui';X.textAlign='left';X.textBaseline='middle';X.fillText(nS?'+'+rest+(LANG==='en'?' more':' inne'):String(rest),s.x+16,nS?s.y-1:s.y-11)}}
+{const rest=Object.keys(qc).map(Number).filter(d=>!qd.includes(d)).reduce((a,d)=>a+qc[d],0);if(rest>0){X.fillStyle=s.q.length>capOf(s)?'#e63946':fg;X.font='bold '+Math.max(10*qz,7.5/(kz*Z)).toFixed(2)+'px system-ui';X.textAlign='left';X.textBaseline='middle';X.fillText(nS?'+'+rest+(LANG==='en'?' more':' inne'):String(rest),s.x+16,nS?s.y-1:s.y-11)}}
 X.fillStyle=fg;X.globalAlpha=isSel||isRS?1:.55;X.font=(isSel||isRS?'bold ':'')+(8.5*(1+.1*(s.lvl||0))*(isRS?1.15:1)).toFixed(1)+'px system-ui';X.textAlign='left';X.textBaseline='top';if(s.lv||isSel||isRS)X.fillText(s.label,s.lx,s.ly);X.globalAlpha=1;X.restore()}X.restore()}
 // Zegar gry: 1 s gry = 15 min; start w poniedziałek o 6:00; prędkość czasu ×1/×2/×4 (kilka kroków symulacji na klatkę)
 // Prędkość pociągów: 21 km na sekundę gry = ok. 84 km/h w czasie gry (Kraków–Warszawa, ok. 252 km, trwa ok. 3 h gry)
