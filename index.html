@@ -152,8 +152,8 @@ button{font-size:11px!important;padding:4px 11px!important}
 #tl #bSet{font-size:22px!important;padding:2px 8px!important}
 #tl #money{font-size:16px!important}
 #clk{right:calc(env(safe-area-inset-right,0px) + 24px)!important;top:calc(14px + env(safe-area-inset-top,0px))!important;gap:5px!important}
-#stat{padding:6px 18px!important;gap:1px!important}
-#score{font-size:16px!important}#clkT{font-size:13px!important}
+#stat{padding:4px 13px!important;gap:0!important}
+#score{font-size:12.5px!important}#clkT{font-size:10.5px!important}
 #clkB button{font-size:13px!important;padding:5px 12px!important;min-width:34px!important}
 #lrail{left:calc(env(safe-area-inset-left,0px) + 36px)!important;top:calc(66px + env(safe-area-inset-top,0px))!important}
 #rrail{right:calc(env(safe-area-inset-right,0px) + 36px)!important;top:calc(112px + env(safe-area-inset-top,0px))!important}
@@ -191,6 +191,18 @@ body:not(.hasdraft) #pL #bOk,body:not(.hasdraft) #pL #bNo{display:none!important
 #lrail #chips{flex-wrap:wrap!important;max-height:calc(100vh - 62px - 16px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));align-content:flex-start;column-gap:7px}
 #rv{left:calc(env(safe-area-inset-left,0px) + 60px)!important}
 }
+
+/* === v0.7: jeszcze bliżej krawędzi === */
+@media (max-height:560px){
+#tl{left:calc(env(safe-area-inset-left,0px) + 4px)!important;top:calc(6px + env(safe-area-inset-top,0px))!important}
+#clk{right:calc(env(safe-area-inset-right,0px) + 4px)!important;top:calc(6px + env(safe-area-inset-top,0px))!important}
+#lrail{left:calc(env(safe-area-inset-left,0px) + 5px)!important;top:calc(56px + env(safe-area-inset-top,0px))!important}
+#rrail{right:calc(env(safe-area-inset-right,0px) + 5px)!important;top:calc(92px + env(safe-area-inset-top,0px))!important}
+#bBuild{right:calc(env(safe-area-inset-right,0px) + 9px)!important;bottom:calc(8px + env(safe-area-inset-bottom,0px))!important}
+#leg{left:calc(env(safe-area-inset-left,0px) + 5px)!important}
+#lrail #chips{max-height:calc(100vh - 56px - 10px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))!important}
+#rv{left:calc(env(safe-area-inset-left,0px) + 52px)!important}
+}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud"><div id="score"></div></div><div id="tl"><button id="bSet" title="Ustawienia" aria-label="Ustawienia"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 6h16M2 14h16"/><circle cx="7" cy="6" r="2.2" fill="var(--ui)"/><circle cx="13" cy="14" r="2.2" fill="var(--ui)"/></svg></button><div id="money"></div></div>
@@ -206,7 +218,7 @@ body:not(.hasdraft) #pL #bOk,body:not(.hasdraft) #pL #bNo{display:none!important
 <div id="rv"></div>
 <div id="chips"></div>
 <div id="btns"><button id="bT" class="on">Tory</button><button id="bR">Trasa</button><button id="bE">Edytuj</button><button id="bDel" style="display:none">Usuń trasę</button><button id="bTr" style="display:none"></button><button id="bTrF" style="display:none"></button><button id="bWg" style="display:none"></button><button id="bSell" style="display:none">Sprzedaj pociąg</button><button id="bStop" style="display:none">Postoje</button><button id="bLane" style="display:none"></button><button id="bDelT" style="display:none">Usuń tor</button><button id="bPause">Pauza</button><button id="bOk" style="display:none">Gotowe</button><button id="bNo" style="display:none">Anuluj</button></div></div>
-<div id="menu"><h1>Koleje<span id="ver">telefon · v0.6 · 27.12.2026</span></h1><p>Zbuduj sieć kolejową Polski i sąsiednich krajów. Łącz miasta torami, prowadź linie i przewoź pasażerów, zanim stacje się przepełnią.</p><div id="mbtns"><button id="bPlay">Nowa gra</button><button id="bPlayC">Nowa gra – własne miasta</button><button id="bLoad">Wczytaj grę</button><button class="soon" data-t="Scenariusze">Scenariusze</button><button id="bOpt">Opcje</button></div><small>wersja testowa</small></div>
+<div id="menu"><h1>Koleje<span id="ver">telefon · v0.7 · 27.12.2026</span></h1><p>Zbuduj sieć kolejową Polski i sąsiednich krajów. Łącz miasta torami, prowadź linie i przewoź pasażerów, zanim stacje się przepełnią.</p><div id="mbtns"><button id="bPlay">Nowa gra</button><button id="bPlayC">Nowa gra – własne miasta</button><button id="bLoad">Wczytaj grę</button><button class="soon" data-t="Scenariusze">Scenariusze</button><button id="bOpt">Opcje</button></div><small>wersja testowa</small></div>
 <div id="cfm" style="display:none"><span id="cfmn"></span><button id="cfmgo">Odblokuj miasto</button><button id="cfmx">✕</button></div>
 <div id="chp"><div class="chh"><b>Wybierz kolejne miasta</b><button id="chx" style="font-size:12px;padding:2px 9px">✕</button></div><div id="chl"></div></div>
 <div id="lrail"></div><div id="rrail"></div>
@@ -288,8 +300,8 @@ function initCountries(){PLORD=plOrder();for(const k in CO){const c=CO[k];c.on=k
 // Wykup dostępu do kraju: pobiera opłatę, od razu pojawia się pierwsze miasto, kolejne co kilkadziesiąt sekund
 const ADJ={PL:['DE','CZ','SK','UA','BY','LT','RU'],DE:['PL','CZ','AT','CH','FR','LU','BE','NL'],CZ:['PL','DE','SK','AT'],SK:['PL','CZ','UA','HU','AT'],UA:['PL','SK','HU','BY'],BY:['PL','UA','LT'],LT:['PL','BY','RU'],RU:['PL','LT'],AT:['DE','CZ','SK','HU','SI','CH','IT'],CH:['DE','AT','FR','IT'],HU:['SK','UA','AT','SI'],SI:['AT','HU','IT'],LU:['DE','BE','FR'],BE:['NL','DE','LU','FR'],NL:['BE','DE'],FR:['BE','LU','DE','CH','IT','ES'],IT:['FR','CH','AT','SI'],ES:['FR','PT'],PT:['ES']};
 // Kraj można odblokować tylko wtedy, gdy graniczy z którymś już odblokowanym
-const canUnlock=k=>(ADJ[k]||[]).some(x=>CO[x]&&CO[x].on);
-function buyCountry(k){const c=CO[k];if(!c||c.on||over)return;if(!canUnlock(k))return toast('Najpierw odblokuj sąsiedni kraj');if(UNLK===k)UNLK=null;if(money<c.cost)return toast('Za mało środków ('+fm(c.cost)+' zł)');money-=c.cost;c.on=true;c.t=STATION_EVERY*1.5;if(CHOOSE){TOK++;LVK=null;toast('Odblokowano: '+c.n+' – wybierz pierwsze miasto');updCh();openCities(true);refreshK();return}const s=c.q.shift();addStation(s);money+=STATION_BONUS;LVK=null;toast('Odblokowano: '+c.n+' – pierwsza stacja: '+s.name+' (+'+fm(STATION_BONUS)+' zł)');refreshK()}
+const canUnlock=k=>delivered>=500&&(ADJ[k]||[]).some(x=>CO[x]&&CO[x].on);
+function buyCountry(k){const c=CO[k];if(!c||c.on||over)return;if(!canUnlock(k))return toast(delivered<500?'Kolejny kraj odblokujesz po przewiezieniu 500 znaczków (masz '+delivered+')':'Najpierw odblokuj sąsiedni kraj');if(UNLK===k)UNLK=null;if(money<c.cost)return toast('Za mało środków ('+fm(c.cost)+' zł)');money-=c.cost;c.on=true;c.t=STATION_EVERY*1.5;if(CHOOSE){TOK++;LVK=null;toast('Odblokowano: '+c.n+' – wybierz pierwsze miasto');updCh();openCities(true);refreshK();return}const s=c.q.shift();addStation(s);money+=STATION_BONUS;LVK=null;toast('Odblokowano: '+c.n+' – pierwsza stacja: '+s.name+' (+'+fm(STATION_BONUS)+' zł)');refreshK()}
 function unlockAll(){for(const k in CO){const c=CO[k];c.on=true;while(c.q.length)addStation(c.q.shift())}while(nextCity<PLORD.length)addStation();LVK=null;KSIG='';refreshK();toast('Odblokowano wszystkie kraje i miasta (tryb testowy)')}
 let KSIG='';const LP={};
 // Przyciski „ODBLOKUJ” leżą na mapie nad etykietą kraju (pozycja z LP liczona przy rysowaniu etykiet)
@@ -328,7 +340,7 @@ function nbLabel(n,txt){const tw=X.measureText(txt).width,vx0=-panX/Z,vx1=(W-pan
 if(x0<vx0-hw||x0>vx1+hw||y0<vy0-hh||y0>vy1+hh)return null;return{x:Math.max(vx0+hw,Math.min(vx1-hw,x0)),y:Math.max(vy0+hh,Math.min(vy1-hh,y0)),v:0}}
 // Widoczność nazw miast zależna od przybliżenia: duże miasta zawsze, pozostałe tylko gdy nazwa nie zasłania niczego (symboli ani innych nazw)
 const BIGC=['Warszawa','Kraków','Wrocław','Gdańsk','Szczecin','Rzeszów','Lublin','Poznań','Suwałki','Berlin','Praga','Kijów','Mińsk','Wilno','Bratysława','Kaliningrad','Hamburg','Monachium','Lwów','Wiedeń','Budapeszt','Amsterdam','Bruksela','Zurych','Berno','Lublana','Luksemburg','Rotterdam','Paryż','Marsylia','Lyon','Tuluza','Bordeaux','Lille','Rzym','Mediolan','Neapol','Turyn','Madryt','Barcelona','Lizbona','Walencja','Sewilla'];let LVK=null;
-function updateLabelVis(){X.font='8.5px system-ui';const kz=kzF(Z),ht=(a,b)=>a[0]<b[0]+b[2]+3&&b[0]<a[0]+a[2]+3&&a[1]<b[1]+b[3]+3&&b[1]<a[1]+a[3]+3;
+function updateLabelVis(){X.font='8.5px system-ui';const kz=kzLab(Z),ht=(a,b)=>a[0]<b[0]+b[2]+3&&b[0]<a[0]+a[2]+3&&a[1]<b[1]+b[3]+3&&b[1]<a[1]+a[3]+3;
 const sym=st.map(s=>[s.x-13*kz,s.y-13*kz,26*kz,26*kz]),que=st.map(s=>[s.x+14*kz,s.y-30*kz,82*kz,34*kz]),rects=[],ord=st.slice().sort((a,b)=>(BIGC.includes(b.name)-BIGC.includes(a.name))||b.m-a.m);
 for(const s of ord){const w=X.measureText(s.label).width,h=12,big=BIGC.includes(s.name);
 const c=[[-w/2,14],[-w+8,14],[-8,14],[-15-w,-6],[14,6],[-15-w,8],[-15-w,-20]];let pick=c[0],best=1e9;
@@ -485,7 +497,7 @@ function hitJ(x,y){const r=14/Math.pow(Z,.75);return junctions.find(J=>Math.hypo
 function hit(x,y){const r=24/Math.pow(Z,.75);return st.find(s=>Math.hypot(s.x-x,s.y-y)<r)}
 // ===== OBSŁUGA WEJŚCIA (mysz/dotyk) =====
 // pointerdown: rozpoczyna przeciąganie (tor, nowa linia, edycja linii, przenoszenie po długim przytrzymaniu), przesuwanie mapy lub pinch
-C.addEventListener('pointerdown',e=>{if(over)return;if(tab==='F'&&!ptrs.size){const q0=wp(e),tt=trains.find(t=>t.sp&&Math.hypot(t.sp.x-q0.x,t.sp.y-q0.y)<Math.max(16,22/Z));if(tt){startTrainDrag(e,tt,false);return}}const q=wp(e);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===2){startPinch();return}if(PICK){drag=null;panning={x:e.clientX,y:e.clientY,px:panX,py:panY,moved:false};try{C.setPointerCapture(e.pointerId)}catch(_){}return}const s=hit(q.x,q.y);if(mode==='T'){const x=q.x,y=q.y;if(s)drag={from:s,src:s,x,y,x0:x,y0:y};else{const J=hitJ(x,y);if(J)drag={from:J,src:J,x,y,x0:x,y0:y};else{const t=trackAt(x,y);if(t){const u=projU(t,x,y);if(u>.12&&u<.88)drag={from:{x:t.a.x+(t.b.x-t.a.x)*u,y:t.a.y+(t.b.y-t.a.y)*u},tr:t,u,x,y,x0:x,y0:y}}}}}if(mode==='R'&&s&&!draft.length)drag={from:s,src:s,x:q.x,y:q.y,x0:q.x,y0:q.y};
+C.addEventListener('pointerdown',e=>{if(over)return;if(tab==='F'&&!ptrs.size){const q0=wp(e),tt=trains.find(t=>t.sp&&Math.hypot(t.sp.x-q0.x,t.sp.y-q0.y)<Math.max(16,22/Z));if(tt){startTrainDrag(e,tt,false);return}}const q=wp(e);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});if(ptrs.size===2){startPinch();return}if(PICK){drag=null;panning={x:e.clientX,y:e.clientY,px:panX,py:panY,moved:false};try{C.setPointerCapture(e.pointerId)}catch(_){}return}const s=hit(q.x,q.y);if(mode==='T'){const x=q.x,y=q.y;if(s)drag={from:s,src:s,x,y,x0:x,y0:y};else{const J=hitJ(x,y);if(J)drag={from:J,src:J,x,y,x0:x,y0:y};else{const t=trackAt(x,y);if(t){const u=projU(t,x,y);if(u>.05&&u<.95)drag={from:{x:t.a.x+(t.b.x-t.a.x)*u,y:t.a.y+(t.b.y-t.a.y)*u},tr:t,u,x,y,x0:x,y0:y}}}}}if(mode==='R'&&s&&!draft.length)drag={from:s,src:s,x:q.x,y:q.y,x0:q.x,y0:q.y};
 else if(mode==='E'){const x=q.x,y=q.y;if(s){const d={from:s,src:s,x,y,x0:x,y0:y,newline:!(sel&&sel.stops.includes(s))};drag=d;if(sel&&!d.newline&&!stopMode)d.timer=setTimeout(()=>{if(drag===d&&!d.moved){d.move=true;try{navigator.vibrate&&navigator.vibrate(15)}catch(_){}toast('Przenoszenie: '+s.name+' – przeciągnij na inną stację')}},380)}else if(sel){const h=segHit(sel,x,y);if(h)drag={from:h.pt,seg:h.i,x,y,x0:x,y0:y}}}
 if(drag){}else panning={x:e.clientX,y:e.clientY,px:panX,py:panY,moved:false};try{C.setPointerCapture(e.pointerId)}catch(_){}});
 C.addEventListener('pointercancel',e=>{if(drag)clearTimeout(drag.timer);drag=null;panning=null;ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null});
@@ -495,7 +507,7 @@ C.addEventListener('pointermove',e=>{if(PICK&&!panning&&!ptrs.size){const q=wp(e
 C.addEventListener('pointerup',e=>{if(over)return;ptrs.delete(e.pointerId);if(pinch){if(ptrs.size<2)pinch=null;panning=null;drag=null;return}const pm=panning&&panning.moved;panning=null;if(pm){drag=null;return}if(PICK){pickTap(wp(e));return}if(CHOOSE&&CHP){const q0=wp(e),R=24/Math.pow(Z,.5);let bs=null,bd=1e9;for(const k in CO){const c=CO[k];if(!c.on||!(TOK>0))continue;for(const t of cand(k)){const d=Math.hypot(t.x-q0.x,t.y-q0.y);if(d<bd){bd=d;bs=t}}}if(bs&&bd<R){CHI=bs;return}else if(CHI)CHI=null}const q=wp(e);const s=hit(q.x,q.y);
 {const kk=s?null:ctryXY(q.x,q.y);if(kk&&!CO[kk].on&&!(mode==='T'&&drag&&drag.src)&&!(drag&&drag.moved)&&!hitJ(q.x,q.y)&&!trackAt(q.x,q.y)){UNLK=kk===UNLK?null:kk;drag=null;if((tab==='T'||tab==='L'||tab==='S')&&!(mode==='R'&&draft.length))openTab(tab);return}if(UNLK&&!(kk===UNLK))UNLK=null}
 if(mode==='T'&&drag){const d=drag;drag=null;const x=q.x,y=q.y;if(Math.hypot(x-d.x0,y-d.y0)<10){if(d.tr)selTrack(trackAt(x,y));return}
-if(d.src){if(s){if(s!==d.src)link(d.src,s)}else{const J2=hitJ(x,y);if(J2){if(J2!==d.src)link(d.src,J2)}else{const t2=trackAt(x,y);if(t2){const u=projU(t2,x,y);if(u>.12&&u<.88&&!d.src.pseudo)link(d.src,{tr:t2,u})}}}}
+if(d.src){if(s){if(s!==d.src)link(d.src,s)}else{const J2=hitJ(x,y);if(J2){if(J2!==d.src)link(d.src,J2)}else{const t2=trackAt(x,y);if(t2){const u=projU(t2,x,y);if(u>.05&&u<.95&&!d.src.pseudo)link(d.src,{tr:t2,u})}}}}
 else{if(s)link({tr:d.tr,u:d.u},s);else toast('Odbicie zakończ na stacji')}}
 else if(mode==='T'){if(!s&&!hitJ(q.x,q.y)&&!trackAt(q.x,q.y)){openTab('T')}else selTrack(trackAt(q.x,q.y))}
 else if(drag&&drag.move){const d=drag;drag=null;moveStop(d.src,s)}
@@ -557,7 +569,7 @@ $('bE').onclick=()=>setMode('E');
 function delRoute(r){if(!r)return;for(const t of trains)if(trR(t)===r){depot[kindOf(t)]++;depot.w+=t.w||0}trains=trains.filter(t=>trR(t)!==r);routes=routes.filter(q=>q!==r);if(sel===r)sel=null;showEdit(false);renderChips();$('hint').textContent='Linia usunięta (pociągi wróciły do zajezdni). Wybierz kolejną.'}
 $('bDel').onclick=()=>delRoute(sel);
 // Tor najbliżej punktu (≤12 px)
-function trackAt(x,y){let best=null,bd=12;for(const t of tracks){const a=t.a,b=t.b,dx=b.x-a.x,dy=b.y-a.y,u=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(a.x+dx*u-x,a.y+dy*u-y);if(d<bd){bd=d;best=t}}return best}
+function trackAt(x,y){let best=null,bd=Math.max(5,28/Z);for(const t of tracks){const a=t.a,b=t.b,dx=b.x-a.x,dy=b.y-a.y,u=Math.max(0,Math.min(1,((x-a.x)*dx+(y-a.y)*dy)/(dx*dx+dy*dy||1))),d=Math.hypot(a.x+dx*u-x,a.y+dy*u-y);if(d<bd){bd=d;best=t}}return best}
 // Zaznaczenie toru (przyciski: usuń, drugi tor jazdy)
 // Po usunięciu toru węzeł bez żadnego toru znika; węzeł z dwoma torami zostaje jako zagięcie (bez kropki – kropkę rysują tylko węzły z 3+ torami)
 function tidyJunctions(){junctions=junctions.filter(J=>tracks.some(t=>t.a===J||t.b===J))}
@@ -565,7 +577,7 @@ function selTrack(t){selT=t;$('bDelT').style.display=t?'':'none';$('bLane').styl
 $('bDelT').onclick=()=>{if(!selT)return;const a=selT.a,b=selT.b;if(routes.some(r=>r.stops.some((s,i)=>i<r.stops.length-1&&((s===a&&r.stops[i+1]===b)||(s===b&&r.stops[i+1]===a)))))return toast('Tor jest używany przez trasę. Najpierw skróć lub usuń trasę');{const bs=trackBase(a,b),nl=(selT.lanes||1)-1;money+=SELL*(bs*(selT.sub===undefined?1:selT.sub)+bs*.8*Math.max(0,nl-(selT.fl||0)))}tracks=tracks.filter(t=>t!==selT);tidyJunctions();selTrack(null)};
 
 // ===== EKONOMIA I PRZYCISKI =====
-let LWFg=1;const PSC=.66,kzF=z=>.432*Math.pow(z,-.43); // wersja na telefon: skala znaczków stacji i napisów
+let LWFg=1;const PSC=.66,kzF=z=>.267*Math.pow(z,-.2),kzLab=z=>.432*Math.pow(z,-.43); // wersja na telefon: skala znaczków stacji i napisów
 let paused=false;
 function setPause(p){paused=p;$('bPause').textContent=p?'Wznów':'Pauza';$('bPause').className=p?'on':'';$('pz').style.display=p?'block':'none'}
 // Pasażerów na symbol, pojemność pociągu/wagonu (w symbolach), koszty (mln zł): pociąg, wagon; opłata za km na osobę
@@ -588,16 +600,16 @@ $('bWg').onclick=()=>{return;if(!sel)return;const c=trains.filter(t=>trR(t)===se
 // Linia jako łamana z zaokrąglonymi zakrętami (krzywa Béziera 2. rzędu). lane=null → bez przesunięcia pasa (rysowanie linii), lane=0/1 → pas pociągu na torze podwójnym.
 // Zwraca punkty, długości skumulowane i długość łuku w punktach stacji (apex) – po nich liczona jest pozycja pociągu
 function roundPath(T,r,lane){const n=T.length-1,Sg=[];for(let k=0;k<n;k++){const a=T[k],b=T[k+1],o=segOff(r,a,b)+(lane==null?0:laneOff(a,b,lane));Sg.push([pt(a,b,0,o),pt(a,b,1,o)])}
-const dir=g=>{const dx=g[1].x-g[0].x,dy=g[1].y-g[0].y,l=Math.hypot(dx,dy)||1;return{x:dx/l,y:dy/l}},V=[Sg[0][0]];
+const dir=g=>{const dx=g[1].x-g[0].x,dy=g[1].y-g[0].y,l=Math.hypot(dx,dy)||1;return{x:dx/l,y:dy/l}},V=[Sg[0][0]],JG=[];
 // wierzchołek = przecięcie przesuniętych odcinków (zakręt dokładnie po tej stronie toru); przy równoległych – środek skoku
-for(let k=1;k<n;k++){const A=Sg[k-1],B=Sg[k],dA=dir(A),dB=dir(B),cr=dA.x*dB.y-dA.y*dB.x,M={x:(A[1].x+B[0].x)/2,y:(A[1].y+B[0].y)/2};let I=M;
-if(Math.abs(cr)>.12){const wx=B[0].x-A[0].x,wy=B[0].y-A[0].y,t=(wx*dB.y-wy*dB.x)/cr,J={x:A[0].x+dA.x*t,y:A[0].y+dA.y*t},pv=V[k-1];if(Math.hypot(J.x-M.x,J.y-M.y)<40&&(J.x-pv.x)*dA.x+(J.y-pv.y)*dA.y>0)I=J}
-V.push(I)}
+for(let k=1;k<n;k++){const A=Sg[k-1],B=Sg[k],dA=dir(A),dB=dir(B),cr=dA.x*dB.y-dA.y*dB.x,M={x:(A[1].x+B[0].x)/2,y:(A[1].y+B[0].y)/2};let I=M,jg=null;
+if(Math.abs(cr)>.12){const wx=B[0].x-A[0].x,wy=B[0].y-A[0].y,t=(wx*dB.y-wy*dB.x)/cr,J={x:A[0].x+dA.x*t,y:A[0].y+dA.y*t},pv=V[k-1];if(Math.hypot(J.x-M.x,J.y-M.y)<40&&(J.x-pv.x)*dA.x+(J.y-pv.y)*dA.y>0)I=J;else jg=[A[1],B[0]]}else if(Math.hypot(A[1].x-B[0].x,A[1].y-B[0].y)>.25*LWFg)jg=[A[1],B[0]];
+V.push(I);JG[k]=jg}
 V.push(Sg[n-1][1]);
 // końce linii zbiegają się w środku stacji (dzięki temu przy wielu liniach do jednej stacji nie rozjeżdżają się na boki)
 const c0=T[0],cn=T[n],off0=false,offn=false,pts=[],ap=[0];
 if(off0){const dv=dir(Sg[0]),tt=Math.min(11*LWFg,Math.hypot(V[1].x-V[0].x,V[1].y-V[0].y)/2.5);pts.push({x:c0.x,y:c0.y},{x:V[0].x+dv.x*tt,y:V[0].y+dv.y*tt})}else pts.push(V[0]);
-for(let k=1;k<n;k++){const dA=dir(Sg[k-1]),dB=dir(Sg[k]),phi=Math.abs(Math.atan2(dA.x*dB.y-dA.y*dB.x,dA.x*dB.x+dA.y*dB.y)),sc=Math.max(0,Math.min(1,(2.4-phi)/1.2)),
+for(let k=1;k<n;k++){if(JG[k]){pts.push(JG[k][0]);ap[k]=pts.length-1;pts.push(JG[k][1]);continue}const dA=dir(Sg[k-1]),dB=dir(Sg[k]),phi=Math.abs(Math.atan2(dA.x*dB.y-dA.y*dB.x,dA.x*dB.x+dA.y*dB.y)),sc=Math.max(0,Math.min(1,(2.4-phi)/1.2)),
 d1=Math.hypot(V[k].x-V[k-1].x,V[k].y-V[k-1].y),d2=Math.hypot(V[k+1].x-V[k].x,V[k+1].y-V[k].y),rr=Math.min(2.5*LWFg,d1/2,d2/2)*sc,
 P={x:V[k].x-dA.x*rr,y:V[k].y-dA.y*rr},Q={x:V[k].x+dB.x*rr,y:V[k].y+dB.y*rr},C=V[k];
 pts.push(P);const m=pts.length;for(let j=1;j<=6;j++){const u=j/6,v=1-u;pts.push({x:v*v*P.x+2*u*v*C.x+u*u*Q.x,y:v*v*P.y+2*u*v*C.y+u*u*Q.y})}ap[k]=m+2}
@@ -874,10 +886,10 @@ for(const t of tracks){X.strokeStyle=t===selT?'#e63946':tcol(t);X.lineWidth=((t=
 X.globalAlpha=mode==='S'&&!selS?.35:(tab==='F'||NDRAG)?.3:1;routes.forEach(r=>{if(r.stops.length<2||mode==='T')return;if(SF&&!servesS(r,selS))return;if((tab==='F'||NDRAG))X.globalAlpha=r===dropR?1:.3;const RP=roundPath(r.stops,r,null);X.strokeStyle=r.color;X.lineWidth=(r===dropR?9:r===sel?6:3.4)*LWF;X.beginPath();RP.pts.forEach((q,i)=>X[i?'lineTo':'moveTo'](q.x,q.y));X.stroke()});X.globalAlpha=1;
 if(draft.length){X.strokeStyle=nextCol();X.lineWidth=3.4*LWF;X.setLineDash([8,6]);X.beginPath();draft.forEach((s,i)=>X[i?'lineTo':'moveTo'](s.x,s.y));X.stroke();X.setLineDash([])}
 X.fillStyle=fg;for(const J of junctions){if(tracks.reduce((n,t)=>n+(t.a===J||t.b===J),0)<3)continue;X.beginPath();X.arc(J.x,J.y,2.4*LWFg,0,7);X.fill()}
-if(drag){X.strokeStyle=fg;X.lineWidth=2;X.setLineDash([4,5]);X.beginPath();X.moveTo(drag.from.x,drag.from.y);X.lineTo(drag.x,drag.y);X.stroke();X.setLineDash([])
+if(drag){let ex=drag.x,ey=drag.y,snp=null;if(mode==='T'&&drag.src&&Math.hypot(drag.x-drag.x0,drag.y-drag.y0)>=10&&!hit(drag.x,drag.y)&&!hitJ(drag.x,drag.y)){const t2=trackAt(drag.x,drag.y);if(t2&&t2.a!==drag.src&&t2.b!==drag.src){const u2=projU(t2,drag.x,drag.y);if(u2>.05&&u2<.95){snp={tr:t2,u:u2};ex=t2.a.x+(t2.b.x-t2.a.x)*u2;ey=t2.a.y+(t2.b.y-t2.a.y)*u2}}}drag.snp=snp;X.strokeStyle=fg;X.lineWidth=1.2/Z;X.setLineDash([6/Z,5/Z]);X.beginPath();X.moveTo(drag.from.x,drag.from.y);X.lineTo(ex,ey);X.stroke();X.setLineDash([]);if(snp){X.fillStyle=fg;X.beginPath();X.arc(ex,ey,3.5/Z,0,7);X.fill()}
 if(drag.move){X.save();X.globalAlpha=.85;X.strokeStyle=sel?sel.color:fg;X.lineWidth=3;X.beginPath();X.arc(drag.x,drag.y,14,0,7);X.stroke();X.restore()}
-if(mode==='T'&&Math.hypot(drag.x-drag.x0,drag.y-drag.y0)>=10){const from=drag.src||tmpJ({tr:drag.tr,u:drag.u}),tg=hit(drag.x,drag.y)||hitJ(drag.x,drag.y)||{lon:14+(drag.x-ox)/(.64*S),lat:55-(drag.y-oy)/S};if(tg!==from){const c=trackCost(from,tg);X.save();X.translate(drag.x,drag.y);X.scale(1/Z,1/Z);X.font='bold 13px system-ui';const lf=panX+drag.x*Z>W-110;X.textAlign=lf?'right':'left';X.textBaseline='bottom';const tx=fm(c)+' zł',dx=lf?-16:16;X.lineWidth=4;X.strokeStyle=bg;X.lineJoin='round';X.strokeText(tx,dx,-14);X.fillStyle=money<c?'#e63946':fg;X.fillText(tx,dx,-14);X.restore()}}}
-const TF=(tab==='F'||NDRAG),TS=(TF?1.5:1)*.62*Math.pow(Math.max(Z,1),-.4);for(const tr of trains){if(SF&&!servesS(tr.r,selS))continue;const G=trainGeom(tr);let p;if(G){p=posAt(G.RP,G.head);for(let k=1;k<=(tr.w||0);k++){const q=posAt(G.RP,G.head-(18+(k-1)*13)*TS);X.save();X.translate(q.x,q.y);X.rotate(q.ang);X.scale(TS,TS);X.fillStyle=tr.r.color;X.globalAlpha=TF?1:.8;X.strokeStyle=bg;X.lineWidth=2;X.beginPath();X.roundRect(-5.5,-3.2,11,6.4,1.8);X.fill();X.stroke();X.restore();X.fillStyle='#fff';X.font='bold '+6.5*TS+'px system-ui';X.textAlign='center';X.textBaseline='middle';X.fillText(Math.max(0,Math.min(CAPW,tr.pax.length-(capT(tr))-(k-1)*CAPW)),q.x,q.y+.4)}}else{const sa=tr.r.stops[tr.i],sb=tr.r.stops[tr.i+tr.dir];p=pt(sa,sb,tr.t,0)}
+if(mode==='T'&&Math.hypot(drag.x-drag.x0,drag.y-drag.y0)>=10){const from=drag.src||tmpJ({tr:drag.tr,u:drag.u}),tg=hit(drag.x,drag.y)||hitJ(drag.x,drag.y)||{lon:14+(ex-ox)/(.64*S),lat:55-(ey-oy)/S};if(tg!==from){const c=trackCost(from,tg);X.save();X.translate(drag.x,drag.y);X.scale(1/Z,1/Z);X.font='bold 13px system-ui';const lf=panX+drag.x*Z>W-110;X.textAlign=lf?'right':'left';X.textBaseline='bottom';const tx=fm(c)+' zł',dx=lf?-16:16;X.lineWidth=4;X.strokeStyle=bg;X.lineJoin='round';X.strokeText(tx,dx,-14);X.fillStyle=money<c?'#e63946':fg;X.fillText(tx,dx,-14);X.restore()}}}
+const TF=(tab==='F'||NDRAG),TS=(TF?1.5:1)*.5*Math.pow(Math.max(Z,1),-.4);for(const tr of trains){if(SF&&!servesS(tr.r,selS))continue;const G=trainGeom(tr);let p;if(G){p=posAt(G.RP,G.head);for(let k=1;k<=(tr.w||0);k++){const q=posAt(G.RP,G.head-(18+(k-1)*13)*TS);X.save();X.translate(q.x,q.y);X.rotate(q.ang);X.scale(TS,TS);X.fillStyle=tr.r.color;X.globalAlpha=TF?1:.8;X.strokeStyle=bg;X.lineWidth=2;X.beginPath();X.roundRect(-5.5,-3.2,11,6.4,1.8);X.fill();X.stroke();X.restore();X.fillStyle='#fff';X.font='bold '+6.5*TS+'px system-ui';X.textAlign='center';X.textBaseline='middle';X.fillText(Math.max(0,Math.min(CAPW,tr.pax.length-(capT(tr))-(k-1)*CAPW)),q.x,q.y+.4)}}else{const sa=tr.r.stops[tr.i],sb=tr.r.stops[tr.i+tr.dir];p=pt(sa,sb,tr.t,0)}
 tr.sp={x:p.x,y:p.y};X.save();X.translate(p.x,p.y);X.rotate(p.ang);X.scale(TS,TS);X.fillStyle=tr.r.color;X.strokeStyle=bg;X.lineWidth=2;X.beginPath();if(tr.fast)X.roundRect(-15,-5,30,10,5);else X.roundRect(-11,-5,22,10,3);X.fill();X.stroke();if(TF&&(tr===selTr||tr===dropT)){X.strokeStyle='#e63946';X.lineWidth=2.5;X.stroke()}if(tr.fast){X.strokeStyle='rgba(255,255,255,.75)';X.lineWidth=1.5;X.beginPath();X.moveTo(8,-4);X.lineTo(5,4);X.moveTo(12,-4);X.lineTo(9,4);if(tr.ultra){X.moveTo(4,-4);X.lineTo(1,4)}X.stroke()}X.restore();
 X.fillStyle='#fff';X.font='bold '+9*TS+'px system-ui';X.textAlign='center';X.textBaseline='middle';X.fillText(Math.min(capT(tr),tr.pax.length),p.x,p.y+.5)}
 {const nx=[];if(!CHOOSE&&nextCity<PLORD.length)nx.push([allSt[PLORD[nextCity]],Math.min(1,spawnT/STATION_EVERY)]);for(const k in CO){const c=CO[k];if(!CHOOSE&&c.on&&c.q.length)nx.push([c.q[0],Math.max(0,Math.min(1,1-c.t/(STATION_EVERY*1.5)))])}
@@ -890,14 +902,14 @@ if(sk){X.save();X.strokeStyle=dc;X.lineWidth=2;X.setLineDash([3,3]);X.beginPath(
 X.fillStyle=bg;X.strokeStyle=inD?dc:(s.cc||fg);X.lineWidth=inD?4:3;const sf=(1+.15*(s.lvl||0))*(isRS?1.25:1);shape(s.shape,s.x,s.y,8.5*sf);X.fill();X.stroke();
 if(s.q.length>=capOf(s)*.75&&!(s.over>0)){const pu=.5+.5*Math.sin(performance.now()/180),fl=s.q.length>capOf(s)*.9;X.save();X.strokeStyle=fl?'#e63946':'#f08a00';X.globalAlpha=.55+.4*pu;X.lineWidth=2.5;X.beginPath();X.arc(s.x,s.y,(13.5+2*pu)*sf,0,7);X.stroke();X.restore()}
 if(s.over>0){X.strokeStyle='#e63946';X.lineWidth=2.5;X.beginPath();X.arc(s.x,s.y,13.5*sf,-Math.PI/2,-Math.PI/2+Math.min(1,s.over/OVER_MAX)*Math.PI*2);X.stroke()}
-const qz=1,qs=Math.pow(Z,-.5)*PSC/kz,isSel=SF&&s===selS,nS=isSel?12:Z<4.5?0:Z>=7?6:Math.min(5,Math.round(2+(Z-4.5)*1.2)),qc={};for(const d of s.q)qc[d]=(qc[d]||0)+1;const qd=Object.keys(qc).map(Number).sort((a,b)=>qc[b]-qc[a]||a-b).slice(0,nS);
-X.save();X.translate(s.x,s.y);X.scale(qs,qs);X.translate(-s.x,-s.y);{let cur=0;s.qp=s.qp||{};X.font='bold '+(6.5*qz).toFixed(2)+'px system-ui';
+const qz=1,qs=Math.pow(Z,-.5)*PSC/kz,isSel=SF&&s===selS,nS=isSel?12:mode==='T'?0:Z<4.5?0:Z>=7?6:Math.min(5,Math.round(2+(Z-4.5)*1.2)),qc={};for(const d of s.q)qc[d]=(qc[d]||0)+1;const qd=Object.keys(qc).map(Number).sort((a,b)=>qc[b]-qc[a]||a-b).slice(0,nS);
+X.save();X.translate(s.x,s.y);X.scale(qs,qs);X.translate(-s.x,-s.y);X.save();X.translate(s.x,s.y);X.scale(.72,.72);X.translate(-s.x,-s.y);{let cur=0;s.qp=s.qp||{};X.font='bold '+(6.5*qz).toFixed(2)+'px system-ui';
 // Znaczki bez „+N” stoją ciasno (10 px), znaczek z „+N” robi sobie miejsce tylko na swoją liczbę; pozycje wygładzane w czasie
 const cols=nS>=5?3:nS===4?2:Math.max(1,nS);qd.forEach((d,i)=>{if(i%cols===0)cur=0;const ex=qc[d]>1?'+'+(qc[d]-1):'',tw=ex?X.measureText(ex).width+1.5:0,tx=18+cur,ty=-14-Math.floor(i/cols)*13.5;cur+=10*qz+tw;
 let p=s.qp[d];if(!p)p=s.qp[d]={x:tx,y:ty};p.x+=(tx-p.x)*.25;p.y+=(ty-p.y)*.25;const cx=s.x+p.x,cy=s.y+p.y;
-X.fillStyle=allSt[d].cc||fg;shape(allSt[d].shape,cx,cy,3.6*qz);X.fill();if(ex){const ga0=X.globalAlpha;X.globalAlpha=ga0*.8;X.font='bold '+(6.5*qz).toFixed(2)+'px system-ui';X.textAlign='left';X.textBaseline='alphabetic';X.fillText(ex,cx+4.5*qz,cy-3*qz);X.globalAlpha=ga0}})}
-{const rest=Object.keys(qc).map(Number).filter(d=>!qd.includes(d)).reduce((a,d)=>a+qc[d],0);if(rest>0){X.fillStyle=s.q.length>capOf(s)?'#e63946':fg;X.font='bold '+10+'px system-ui';X.textAlign='left';X.textBaseline='middle';X.fillText(nS?'+'+rest+(LANG==='en'?' more':' inne'):String(rest),s.x+16,nS?s.y-1:s.y-11)}}
-X.restore();X.fillStyle=fg;X.globalAlpha=isSel||isRS?1:.55;X.font=(isSel||isRS?'bold ':'')+(8.5*(1+.1*(s.lvl||0))*(isRS?1.15:1)).toFixed(1)+'px system-ui';X.textAlign='left';X.textBaseline='top';if(s.lv||isSel||isRS)X.fillText(s.label,s.lx,s.ly);X.globalAlpha=1;X.restore()}X.restore()}
+X.fillStyle=allSt[d].cc||fg;shape(allSt[d].shape,cx,cy,3.6*qz);X.fill();if(ex){const ga0=X.globalAlpha;X.globalAlpha=ga0*.8;X.font='bold '+(6.5*qz).toFixed(2)+'px system-ui';X.textAlign='left';X.textBaseline='alphabetic';X.fillText(ex,cx+4.5*qz,cy-3*qz);X.globalAlpha=ga0}})}X.restore();
+{const rest=Object.keys(qc).map(Number).filter(d=>!qd.includes(d)).reduce((a,d)=>a+qc[d],0);if(rest>0&&mode!=='T'){X.fillStyle=s.q.length>capOf(s)?'#e63946':fg;X.font='bold '+(nS?7.5:10)+'px system-ui';X.textAlign='left';X.textBaseline='middle';X.fillText(nS?'+'+rest+(LANG==='en'?' more':' inne'):String(rest),s.x+16,nS?s.y-1:s.y-11)}}
+X.restore();X.save();{const lf=kzLab(Z)/kz;X.translate(s.x,s.y);X.scale(lf,lf);X.translate(-s.x,-s.y)}X.fillStyle=fg;X.globalAlpha=isSel||isRS?1:.55;X.font=(isSel||isRS?'bold ':'')+(8.5*(1+.1*(s.lvl||0))*(isRS?1.15:1)).toFixed(1)+'px system-ui';X.textAlign='left';X.textBaseline='top';if(s.lv||isSel||isRS)X.fillText(s.label,s.lx,s.ly);X.restore();X.globalAlpha=1;X.restore()}X.restore()}
 // Zegar gry: 1 s gry = 15 min; start w poniedziałek o 6:00; prędkość czasu ×1/×2/×4 (kilka kroków symulacji na klatkę)
 // Prędkość pociągów: 21 km na sekundę gry = ok. 84 km/h w czasie gry (Kraków–Warszawa, ok. 252 km, trwa ok. 3 h gry)
 const TRAIN_KMS=22.5,FAST_X=2,FTC=1.8,ULTRA_X=300/90,UTC=3,CAPU=16,FARE_U=2; // ultra express: 300 km/h na torach od 3 torów, na pozostałych jak ekspres (180 km/h)
